@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  # Frontend application
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile.test
+    ports:
+      - "5173:5173"
+    environment:
+      - NODE_ENV=test
+      - VITE_API_BASE_URL=http://server:8787
+    depends_on:
+      - server
+    networks:
+      - test-network
+
+  # Backend server
+  server:
+    build:
+      context: ../server
+      dockerfile: Dockerfile.test
+    ports:
+      - "8787:8787"
+    environment:
+      - NODE_ENV=test
+      - DATABASE_URL=postgresql://test:test@postgres:5432/erudit_test
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - test-network
+
+  # PostgreSQL database
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=erudit_test
+      - POSTGRES_USER=test
+      - POSTGRES_PASSWORD=test
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - test-network
+
+  # Redis cache
+  redis:
+    image: redis:7-alpine
+    networks:
+      - test-network
+
+  # Cypress test runner
+  cypress:
+    image: cypress/included:13.0.0
+    working_dir: /app
+    volumes:
+      - ..:/app
+      - ./videos:/app/cypress/videos
+      - ./screenshots:/app/cypress/screenshots
+    environment:
+      - CYPRESS_baseUrl=http://app:5173
+      - CYPRESS_API_BASE_URL=http://server:8787
+    depends_on:
+      - app
+      - server
+    command: cypress run --browser chrome --headless
+    networks:
+      - test-network
+
+volumes:
+  postgres_data:
+
+networks:
+  test-network:
+    driver: bridge

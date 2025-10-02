@@ -1,0 +1,45 @@
+{
+    "name": "erudit-battle-server",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "tsx watch --ignore '**/node_modules/**' --ignore '**/dist/**' --ignore '**/.git/**' --ignore '**/temp/**' --ignore '**/media/**' --ignore '**/uploads/**' --env-file .env src/index.ts",
+        "build": "tsc -p tsconfig.json",
+        "start": "node --max-old-space-size=384 dist/index.js",
+        "start:memory-optimized": "node --max-old-space-size=384 --optimize-for-size dist/index.js",
+        "prisma:generate": "prisma generate",
+        "prisma:migrate": "prisma migrate dev",
+        "prisma:deploy": "prisma migrate deploy",
+        "prisma:seed": "tsx prisma/seed.ts"
+    },
+    "dependencies": {
+        "@aws-sdk/client-s3": "^3.490.0",
+        "@aws-sdk/s3-request-presigner": "^3.490.0",
+        "@prisma/client": "^6.16.2",
+        "@sentry/node": "^10.16.0",
+        "@sentry/profiling-node": "^10.16.0",
+        "ajv": "^8.17.1",
+        "ajv-formats": "^3.0.1",
+        "cors": "^2.8.5",
+        "dotenv": "^17.2.2",
+        "express": "^4.21.2",
+        "ffmpeg-static": "^5.2.0",
+        "fluent-ffmpeg": "^2.1.2",
+        "ioredis": "^5.8.0",
+        "lru-cache": "^10.2.0",
+        "multer": "^1.4.5-lts.1",
+        "posthog-node": "^5.9.2",
+        "socket.io": "^4.8.1",
+        "uuid": "^9.0.1",
+        "zod": "^4.1.11"
+    },
+    "devDependencies": {
+        "@types/cors": "^2.8.19",
+        "@types/express": "^5.0.3",
+        "@types/fluent-ffmpeg": "^2.1.24",
+        "@types/multer": "^1.4.11",
+        "prisma": "^6.16.2",
+        "tsx": "^4.19.1",
+        "typescript": "^5.6.2"
+    }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "prompt": "Space exploration milestones",
+    "items": [
+      {"label":"Sputnik 1 launch","year":1957},
+      {"label":"First human in space","year":1961},
+      {"label":"Apollo 11 Moon landing","year":1969},
+      {"label":"First reusable shuttle flight","year":1981}
+    ]
+  },
+  {
+    "prompt": "Evolution of personal computing",
+    "items": [
+      {"label":"Altair 8800 kit","year":1975},
+      {"label":"Apple II release","year":1977},
+      {"label":"Windows 95 launch","year":1995},
+      {"label":"First iPhone","year":2007}
+    ]
+  }
+]

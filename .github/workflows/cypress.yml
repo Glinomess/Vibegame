@@ -1,0 +1,78 @@
+name: cypress
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 3 * * *'
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - run: pnpm i --frozen-lockfile
+      - name: Build and start app
+        run: pnpm run dev -- --port 5173 &
+      - name: Cypress run (smoke)
+        uses: cypress-io/github-action@v6
+        with:
+          browser: chrome
+          wait-on: 'http://localhost:5173'
+          component: false
+          spec: cypress/e2e/smoke.cy.js
+name: cypress
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 3 * * *'
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    env:
+      CI: 'true'
+      ELECTRON_RUN_AS_NODE: ''
+      PRISMA_SEED: '${{ vars.PRISMA_SEED || "false" }}'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Prepare database
+        run: pnpm --dir server exec prisma migrate deploy
+      - name: Seed database (optional)
+        if: env.PRISMA_SEED == "true"
+        run: pnpm --dir server exec tsx prisma/seed.ts
+
+
+      - name: Cypress check
+        uses: cypress-io/github-action@v6
+        with:
+          install: false
+          start: pnpm dev -- --port 5173
+          wait-on: 'http://localhost:5173'
+          wait-on-timeout: 120
+          command: pnpm run cypress:check

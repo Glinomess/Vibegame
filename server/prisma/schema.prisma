@@ -1,0 +1,296 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Room {
+  id        String        @id @default(cuid())
+  code      String        @unique
+  status    RoomStatus    @default(LOBBY)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  locale    Locale        @default(ru)
+  matches   Match[]
+  users     Participant[]
+  teams     Team[]
+}
+
+model Team {
+  id          String        @id @default(cuid())
+  name        String
+  color       String?
+  score       Int           @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  roomId      String
+  answers     Answer[]
+  members     Participant[]
+  scoreEvents ScoreEvent[]
+  submissions Submission[]
+  room        Room          @relation(fields: [roomId], references: [id], onDelete: Cascade)
+}
+
+model Participant {
+  id        String          @id @default(cuid())
+  name      String
+  role      ParticipantRole
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  socketId  String?
+  roomId    String
+  teamId    String?
+  room      Room            @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  team      Team?           @relation(fields: [teamId], references: [id])
+}
+
+model Match {
+  id          String       @id @default(cuid())
+  roomId      String
+  startedAt   DateTime     @default(now())
+  finishedAt  DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  answers     Answer[]
+  room        Room         @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  rounds      Round[]
+  scoreEvents ScoreEvent[]
+  submissions Submission[]
+}
+
+model Round {
+  id          String       @id @default(cuid())
+  matchId     String
+  type        RoundType
+  payload     Json
+  startedAt   DateTime?
+  endedAt     DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  answers     Answer[]
+  match       Match        @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  scoreEvents ScoreEvent[]
+  submissions Submission[]
+}
+
+model Pack {
+  id         String     @id @default(cuid())
+  titleRu    String?
+  titleEn    String?
+  createdAt  DateTime   @default(now())
+  rounds     Json
+  locale     String?
+  categories String?
+  status     String     @default("draft")
+  questions  Question[]
+}
+
+model Question {
+  id            String         @id @default(cuid())
+  category      String?
+  difficulty    Int?
+  payload       Json
+  source        String?
+  tags          String
+  createdAt     DateTime       @default(now())
+  moderatedAt   DateTime?
+  moderatedBy   String?
+  packCatalogId String?
+  packId        String?
+  qaIssues      String[]       @default([])
+  status        QuestionStatus @default(DRAFT)
+  type          String
+  locale        String
+  packCatalog   PackCatalog?   @relation("PackQuestions", fields: [packCatalogId], references: [packId])
+  pack          Pack?          @relation(fields: [packId], references: [id])
+}
+
+model Submission {
+  id         String   @id @default(cuid())
+  matchId    String
+  roundId    String
+  teamId     String
+  payload    Json
+  correct    Boolean
+  scoreDelta Int
+  createdAt  DateTime @default(now())
+  match      Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  round      Round    @relation(fields: [roundId], references: [id], onDelete: Cascade)
+  team       Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+}
+
+model ScoreEvent {
+  id         String         @id @default(cuid())
+  matchId    String
+  roundId    String?
+  teamId     String
+  type       ScoreEventType
+  scoreDelta Int
+  reason     String?
+  metadata   Json?
+  createdAt  DateTime       @default(now())
+  match      Match          @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  round      Round?         @relation(fields: [roundId], references: [id], onDelete: Cascade)
+  team       Team           @relation(fields: [teamId], references: [id], onDelete: Cascade)
+}
+
+model Answer {
+  id          String    @id @default(cuid())
+  matchId     String
+  roundId     String
+  teamId      String
+  payload     Json
+  correct     Boolean
+  scoreDelta  Int
+  submittedAt DateTime  @default(now())
+  processedAt DateTime?
+  match       Match     @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  round       Round     @relation(fields: [roundId], references: [id], onDelete: Cascade)
+  team        Team      @relation(fields: [teamId], references: [id], onDelete: Cascade)
+}
+
+model MediaAsset {
+  id         String   @id @default(cuid())
+  url        String
+  meta       Json?
+  createdAt  DateTime @default(now())
+  codec      String?
+  durationMs Int?
+  height     Int?
+  locale     String?
+  width      Int?
+  type       String
+}
+
+model PackCatalog {
+  id          String           @id @default(cuid())
+  packId      String           @unique
+  name        String
+  description String?
+  version     String           @default("1.0.0")
+  locale      Locale
+  category    String
+  difficulty  Int              @default(0)
+  tags        String[]
+  status      PackStatus       @default(DRAFT)
+  metadata    Json?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  validations PackValidation[]
+  questions   Question[]       @relation("PackQuestions")
+
+  @@index([packId])
+  @@index([locale])
+  @@index([category])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model PackValidation {
+  id          String           @id @default(cuid())
+  packId      String
+  type        ValidationType
+  status      ValidationStatus
+  issues      String[]         @default([])
+  score       Int?
+  details     Json?
+  validatedBy String?
+  validatedAt DateTime         @default(now())
+  createdAt   DateTime         @default(now())
+  pack        PackCatalog      @relation(fields: [packId], references: [id], onDelete: Cascade)
+
+  @@index([packId])
+  @@index([type])
+  @@index([status])
+  @@index([validatedAt])
+}
+
+model PackMetrics {
+  id                String   @id @default(cuid())
+  period            String
+  date              DateTime
+  totalPacks        Int      @default(0)
+  validatedPacks    Int      @default(0)
+  criticalErrors    Int      @default(0)
+  warnings          Int      @default(0)
+  avgValidationTime Float?
+  createdAt         DateTime @default(now())
+
+  @@unique([period, date])
+  @@index([period])
+  @@index([date])
+}
+
+enum Locale {
+  ru
+  en
+}
+
+enum RoomStatus {
+  LOBBY
+  PLAYING
+  FINISHED
+}
+
+enum RoundType {
+  BLITZ
+  FACT_MYTH
+  TIMELINE
+  ODD_ONE_OUT
+  COMMON_LINK
+  GEOMAP
+  FINAL
+  MELODY
+  SCENE
+}
+
+enum ParticipantRole {
+  HOST
+  PLAYER
+  SPECTATOR
+}
+
+enum ScoreEventType {
+  ANSWER_CORRECT
+  ANSWER_INCORRECT
+  BONUS_POINTS
+  PENALTY_POINTS
+  ROUND_BONUS
+  MATCH_BONUS
+  MANUAL_ADJUSTMENT
+}
+
+enum QuestionStatus {
+  DRAFT
+  APPROVED
+  ARCHIVED
+}
+
+enum PackStatus {
+  DRAFT
+  VALIDATING
+  APPROVED
+  REJECTED
+  ARCHIVED
+}
+
+enum ValidationType {
+  DUPLICATE_CHECK
+  ASSET_VALIDATION
+  LOCALE_VALIDATION
+  STRUCTURE_VALIDATION
+  CONTENT_VALIDATION
+  SECURITY_CHECK
+  PERFORMANCE_CHECK
+}
+
+enum ValidationStatus {
+  PENDING
+  RUNNING
+  PASSED
+  FAILED
+  WARNING
+}

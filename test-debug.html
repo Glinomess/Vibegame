@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Test</title>
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .test-item {
+            background: #1e293b;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #334155;
+        }
+        .error {
+            background: #dc2626;
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .success {
+            background: #059669;
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .info {
+            background: #2563eb;
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Debug Test - Эрудит Баттл</h1>
+        
+        <div class="test-item">
+            <h2>1. Проверка базовой загрузки</h2>
+            <div id="basic-load-test">Тестируем...</div>
+        </div>
+        
+        <div class="test-item">
+            <h2>2. Проверка консоли на ошибки</h2>
+            <div id="console-test">Проверяем консоль...</div>
+        </div>
+        
+        <div class="test-item">
+            <h2>3. Проверка Vue приложения</h2>
+            <div id="vue-test">Проверяем Vue...</div>
+        </div>
+        
+        <div class="test-item">
+            <h2>4. Проверка CSS загрузки</h2>
+            <div id="css-test">Проверяем CSS...</div>
+        </div>
+        
+        <div class="test-item">
+            <h2>5. Проверка API подключения</h2>
+            <div id="api-test">Проверяем API...</div>
+        </div>
+    </div>
+
+    <script>
+        // Тест 1: Базовая загрузка
+        document.getElementById('basic-load-test').innerHTML = '<div class="success">✓ Страница загружена успешно</div>';
+        
+        // Тест 2: Проверка консоли
+        const originalError = console.error;
+        const originalWarn = console.warn;
+        let errorCount = 0;
+        let warningCount = 0;
+        
+        console.error = function(...args) {
+            errorCount++;
+            originalError.apply(console, args);
+        };
+        
+        console.warn = function(...args) {
+            warningCount++;
+            originalWarn.apply(console, args);
+        };
+        
+        setTimeout(() => {
+            const consoleTest = document.getElementById('console-test');
+            if (errorCount > 0) {
+                consoleTest.innerHTML = `<div class="error">✗ Найдено ${errorCount} ошибок в консоли</div>`;
+            } else if (warningCount > 0) {
+                consoleTest.innerHTML = `<div class="info">⚠ Найдено ${warningCount} предупреждений в консоли</div>`;
+            } else {
+                consoleTest.innerHTML = '<div class="success">✓ Ошибок в консоли не найдено</div>';
+            }
+        }, 2000);
+        
+        // Тест 3: Проверка Vue
+        setTimeout(() => {
+            const vueTest = document.getElementById('vue-test');
+            if (typeof Vue !== 'undefined') {
+                vueTest.innerHTML = '<div class="success">✓ Vue загружен</div>';
+            } else {
+                vueTest.innerHTML = '<div class="error">✗ Vue не загружен</div>';
+            }
+        }, 1000);
+        
+        // Тест 4: Проверка CSS
+        const cssTest = document.getElementById('css-test');
+        const computedStyle = window.getComputedStyle(document.body);
+        if (computedStyle.backgroundColor === 'rgb(15, 23, 42)' || computedStyle.backgroundColor === '#0f172a') {
+            cssTest.innerHTML = '<div class="success">✓ CSS загружен (темная тема активна)</div>';
+        } else {
+            cssTest.innerHTML = '<div class="error">✗ CSS не загружен или тема не активна</div>';
+        }
+        
+        // Тест 5: Проверка API
+        fetch('/api/health')
+            .then(response => {
+                if (response.ok) {
+                    document.getElementById('api-test').innerHTML = '<div class="success">✓ API доступен</div>';
+                } else {
+                    document.getElementById('api-test').innerHTML = '<div class="error">✗ API недоступен (статус: ' + response.status + ')</div>';
+                }
+            })
+            .catch(error => {
+                document.getElementById('api-test').innerHTML = '<div class="error">✗ API недоступен: ' + error.message + '</div>';
+            });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Sync Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .client {
+            border: 1px solid #ccc;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .client h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .log {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 3px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin: 10px 0;
+        }
+        .status {
+            padding: 5px 10px;
+            border-radius: 3px;
+            margin: 5px 0;
+            font-weight: bold;
+        }
+        .status.connected { background: #d4edda; color: #155724; }
+        .status.disconnected { background: #f8d7da; color: #721c24; }
+        .status.syncing { background: #fff3cd; color: #856404; }
+        .status.playing { background: #d1ecf1; color: #0c5460; }
+        .controls {
+            margin: 20px 0;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-primary { background: #007bff; color: white; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-warning { background: #ffc107; color: black; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Media Synchronization Test</h1>
+    <p>This test simulates multiple clients connecting to verify media synchronization accuracy.</p>
+    
+    <div class="controls">
+        <button class="btn-primary" onclick="addClient()">Add Client</button>
+        <button class="btn-success" onclick="startSyncTest()">Start Sync Test</button>
+        <button class="btn-warning" onclick="simulateMediaPlay()">Simulate Media Play</button>
+        <button class="btn-danger" onclick="clearClients()">Clear All</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-value" id="clientCount">0</div>
+            <div class="stat-label">Connected Clients</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="avgSyncAccuracy">-</div>
+            <div class="stat-label">Avg Sync Accuracy (ms)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="maxSyncAccuracy">-</div>
+            <div class="stat-label">Max Sync Accuracy (ms)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="resyncCount">0</div>
+            <div class="stat-label">Resync Operations</div>
+        </div>
+    </div>
+
+    <div id="clients"></div>
+
+    <script>
+        let clients = [];
+        let syncResults = [];
+        let resyncCount = 0;
+
+        class TestClient {
+            constructor(id) {
+                this.id = id;
+                this.connected = false;
+                this.syncing = false;
+                this.playing = false;
+                this.offset = 0;
+                this.lastSyncTime = 0;
+                this.syncAccuracy = 0;
+                this.logs = [];
+                this.createUI();
+            }
+
+            createUI() {
+                const container = document.getElementById('clients');
+                const clientDiv = document.createElement('div');
+                clientDiv.className = 'client';
+                clientDiv.id = `client-${this.id}`;
+                
+                clientDiv.innerHTML = `
+                    <h3>Client ${this.id}</h3>
+                    <div class="status disconnected" id="status-${this.id}">Disconnected</div>
+                    <div class="log" id="log-${this.id}"></div>
+                `;
+                
+                container.appendChild(clientDiv);
+            }
+
+            log(message) {
+                const timestamp = new Date().toISOString().substr(11, 12);
+                this.logs.push(`[${timestamp}] ${message}`);
+                const logElement = document.getElementById(`log-${this.id}`);
+                logElement.innerHTML = this.logs.slice(-20).join('<br>');
+                logElement.scrollTop = logElement.scrollHeight;
+            }
+
+            updateStatus(status, className) {
+                const statusElement = document.getElementById(`status-${this.id}`);
+                statusElement.textContent = status;
+                statusElement.className = `status ${className}`;
+            }
+
+            async connect() {
+                this.updateStatus('Connecting...', 'syncing');
+                this.log('Connecting to server...');
+                
+                // Simulate connection delay
+                await new Promise(resolve => setTimeout(resolve, Math.random() * 1000 + 500));
+                
+                this.connected = true;
+                this.updateStatus('Connected', 'connected');
+                this.log('Connected successfully');
+                
+                // Simulate initial time sync
+                await this.performTimeSync();
+            }
+
+            async performTimeSync() {
+                this.syncing = true;
+                this.updateStatus('Syncing...', 'syncing');
+                this.log('Starting time synchronization...');
+                
+                // Simulate 3 quick pings
+                const offsets = [];
+                for (let i = 0; i < 3; i++) {
+                    const clientTime = Date.now();
+                    // Simulate network delay
+                    await new Promise(resolve => setTimeout(resolve, Math.random() * 50 + 10));
+                    const serverTime = Date.now() + Math.random() * 20 - 10; // Simulate server time with small variance
+                    const rtt = Math.random() * 30 + 10; // 10-40ms RTT
+                    const offset = (serverTime - clientTime) - (rtt / 2);
+                    offsets.push(offset);
+                    this.log(`Ping ${i + 1}: offset ${offset.toFixed(2)}ms`);
+                }
+                
+                // Calculate median offset
+                const sortedOffsets = [...offsets].sort((a, b) => a - b);
+                this.offset = sortedOffsets.length % 2 === 0 
+                    ? (sortedOffsets[sortedOffsets.length / 2 - 1] + sortedOffsets[sortedOffsets.length / 2]) / 2
+                    : sortedOffsets[Math.floor(sortedOffsets.length / 2)];
+                
+                this.lastSyncTime = Date.now();
+                this.syncing = false;
+                this.updateStatus('Synced', 'connected');
+                this.log(`Time sync completed. Offset: ${this.offset.toFixed(2)}ms`);
+                
+                resyncCount++;
+                updateStats();
+            }
+
+            getServerTime() {
+                return Date.now() + this.offset;
+            }
+
+            async playMedia(targetTime) {
+                this.playing = true;
+                this.updateStatus('Playing...', 'playing');
+                this.log(`Scheduling media play for ${targetTime}ms`);
+                
+                const currentServerTime = this.getServerTime();
+                const delay = Math.max(0, targetTime - currentServerTime);
+                
+                this.log(`Current server time: ${currentServerTime}ms, delay: ${delay}ms`);
+                
+                setTimeout(() => {
+                    const actualPlayTime = this.getServerTime();
+                    this.syncAccuracy = Math.abs(actualPlayTime - targetTime);
+                    this.log(`Media play triggered at ${actualPlayTime}ms (accuracy: ${this.syncAccuracy.toFixed(2)}ms)`);
+                    
+                    syncResults.push({
+                        clientId: this.id,
+                        targetTime,
+                        actualTime: actualPlayTime,
+                        accuracy: this.syncAccuracy,
+                        offset: this.offset
+                    });
+                    
+                    updateStats();
+                }, delay);
+            }
+        }
+
+        function addClient() {
+            const clientId = clients.length + 1;
+            const client = new TestClient(clientId);
+            clients.push(client);
+            client.connect();
+            updateStats();
+        }
+
+        async function startSyncTest() {
+            if (clients.length === 0) {
+                alert('Please add at least one client first');
+                return;
+            }
+
+            // Ensure all clients are connected
+            for (const client of clients) {
+                if (!client.connected) {
+                    await client.connect();
+                }
+            }
+
+            // Perform resync on all clients
+            for (const client of clients) {
+                await client.performTimeSync();
+            }
+
+            console.log('Sync test completed');
+        }
+
+        function simulateMediaPlay() {
+            if (clients.length === 0) {
+                alert('Please add clients first');
+                return;
+            }
+
+            const targetTime = Date.now() + 2000; // Play in 2 seconds
+            console.log(`Scheduling media play for all clients at ${targetTime}ms`);
+
+            for (const client of clients) {
+                if (client.connected) {
+                    client.playMedia(targetTime);
+                }
+            }
+        }
+
+        function clearClients() {
+            clients.forEach(client => {
+                const clientDiv = document.getElementById(`client-${client.id}`);
+                if (clientDiv) {
+                    clientDiv.remove();
+                }
+            });
+            clients = [];
+            syncResults = [];
+            resyncCount = 0;
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('clientCount').textContent = clients.filter(c => c.connected).length;
+            document.getElementById('resyncCount').textContent = resyncCount;
+
+            if (syncResults.length > 0) {
+                const accuracies = syncResults.map(r => r.accuracy);
+                const avgAccuracy = accuracies.reduce((a, b) => a + b, 0) / accuracies.length;
+                const maxAccuracy = Math.max(...accuracies);
+
+                document.getElementById('avgSyncAccuracy').textContent = avgAccuracy.toFixed(2);
+                document.getElementById('maxSyncAccuracy').textContent = maxAccuracy.toFixed(2);
+            }
+        }
+
+        // Auto-add a few clients for testing
+        window.onload = () => {
+            addClient();
+            addClient();
+            addClient();
+        };
+    </script>
+</body>
+</html>

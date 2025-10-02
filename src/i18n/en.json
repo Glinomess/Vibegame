@@ -1,0 +1,335 @@
+﻿{
+    "app":  {
+                "title":  "Erudit Battle",
+                "toggleLabel":  "Language",
+                "locales":  {
+                                "en":  "English",
+                                "ru":  "Russian"
+                            }
+            },
+    "nav":  {
+                "home":  "Home",
+                "create":  "Create Room",
+                "admin":  "Admin"
+            },
+    "actions":  {
+                    "submit":  "Submit",
+                    "hint":  "Hint",
+                    "stake":  "Stake",
+                    "upload":  "Upload",
+                    "export":  "Export",
+                    "approve":  "Approve",
+                    "archive":  "Archive",
+                    "delete":  "Delete",
+                    "refresh":  "Refresh"
+                },
+    "round":  {
+                  "waiting":  "Waiting",
+                  "playing":  "In progress",
+                  "results":  "Results",
+                  "blitz":  {
+                                "title":  "Blitz",
+                                "answerPlaceholder":  "Type your answer",
+                                "optionsLabel":  "Choose one option"
+                            },
+                  "fact":  {
+                               "title":  "Fact or Myth",
+                               "explainPlaceholder":  "Explain your choice",
+                               "choiceFact":  "Fact",
+                               "choiceMyth":  "Myth"
+                           },
+                  "timeline":  {
+                                   "title":  "Timeline",
+                                   "instruction":  "Drag cards to place them in order"
+                               },
+                  "odd":  {
+                              "title":  "Odd One Out",
+                              "reasonPlaceholder":  "Why is it the odd one out?"
+                          },
+                  "common":  {
+                                 "title":  "Common Link",
+                                 "answerPlaceholder":  "Describe the connection",
+                                 "askHint":  "Request hint"
+                             },
+                  "geomap":  {
+                                 "title":  "Geo Quiz",
+                                 "instruction":  "Drop the pin on the map"
+                             },
+                  "final":  {
+                                "title":  "Final Round",
+                                "stakeLabel":  "Stake (%)",
+                                "answerPlaceholder":  "Enter your final answer"
+                            },
+                  "melody":  {
+                                 "title":  "Melody",
+                                 "listen":  "Listen carefully then answer",
+                                 "answerLabel":  "Answer"
+                             },
+                  "scene":  {
+                                "title":  "Scene",
+                                "watch":  "Watch the scene and answer",
+                                "answerLabel":  "Answer"
+                            }
+              },
+    "landing":  {
+                    "title":  "Quick Trivia Lobby",
+                    "description":  "Lightweight playground for a quiz night. Create a room, invite your friends, or join with a code.",
+                    "primaryCta":  "Create a room",
+                    "secondaryCta":  "Enter a code"
+                },
+    "createRoom":  {
+                       "title":  "Create a room",
+                       "description":  "Pick a title and share the invite code with players.",
+                       "nameLabel":  "Room title",
+                       "namePlaceholder":  "Friday Night Quiz",
+                       "submit":  "Create",
+                       "codeLabel":  "Invite code"
+                   },
+    "lobby":  {
+                  "title":  "Room lobby",
+                  "description":  "Share the code with players and start when everyone is ready.",
+                  "codeHeading":  "Code",
+                  "hostCta":  "Go to host view"
+              },
+    "join":  {
+                 "title":  "Join a room",
+                 "codeLabel":  "Room code",
+                 "codePlaceholder":  "Example: ABCDE",
+                 "submit":  "Join"
+             },
+    "hostPage":  {
+                     "title":  "Host dashboard",
+                     "description":  "Control the match from a single screen.",
+                     "checklist":  [
+                                       "Monitor players joining the lobby",
+                                       "Start and pause rounds",
+                                       "Announce scores in real time"
+                                   ]
+                 },
+    "adminPage":  {
+                      "title":  "Admin tools",
+                      "description":  "Full-featured admin console is not included in this demo build yet."
+                  },
+    "notFound":  {
+                     "title":  "Page not found",
+                     "description":  "We could not find this route. Go back to the main page.",
+                     "backCta":  "Back to home"
+                 },
+    "admin":  {
+                  "nav":  {
+                              "import":  "Import packs",
+                              "packs":  "Packs manager",
+                              "media":  "Media library",
+                              "review":  "Validation"
+                          },
+                  "import":  {
+                                 "title":  "Import question packs",
+                                 "subtitle":  "Drop JSON or CSV files to validate and import into the catalogue.",
+                                 "dropHere":  "Drop files here or click to browse",
+                                 "fileCount":  "Files selected",
+                                 "validate":  "Validate",
+                                 "importAction":  "Import packs",
+                                 "previewTitle":  "Pack summary",
+                                 "typeCountLabel":  "Questions per type",
+                                 "statusValid":  "Valid",
+                                 "statusInvalid":  "Invalid",
+                                 "errorsTitle":  "Errors",
+                                 "noPreview":  "Add packs to preview the content",
+                                 "importSuccess":  "Import completed",
+                                 "importFailure":  "Import failed"
+                             },
+                  "packs":  {
+                                "title":  "Packs catalogue",
+                                "filters":  {
+                                                "locale":  "Locale",
+                                                "status":  "Status",
+                                                "type":  "Question type",
+                                                "search":  "Search packs"
+                                            },
+                                "headers":  {
+                                                "id":  "ID",
+                                                "title":  "Title",
+                                                "locale":  "Locale",
+                                                "categories":  "Categories",
+                                                "status":  "Status",
+                                                "questions":  "Questions",
+                                                "actions":  "Actions"
+                                            },
+                                "approve":  "Approve",
+                                "archive":  "Archive",
+                                "delete":  "Delete",
+                                "edit":  "Edit",
+                                "export":  "Export JSON",
+                                "empty":  "No packs match the filters."
+                            },
+                  "media":  {
+                                "title":  "Media manager",
+                                "uploadTitle":  "Upload media",
+                                "uploadSubtitle":  "Audio/video will be converted to HLS. Images stored as-is.",
+                                "dropHere":  "Drop files or click to select",
+                                "recentUploads":  "Recent uploads",
+                                "headers":  {
+                                                "id":  "ID",
+                                                "type":  "Type",
+                                                "duration":  "Duration",
+                                                "codec":  "Codec",
+                                                "resolution":  "Resolution",
+                                                "license":  "License"
+                                            },
+                                "linkTitle":  "Bind media to questions",
+                                "linkSubtitle":  "Select MELODY/SCENE questions to attach clips or stills.",
+                                "empty":  "No media uploaded yet."
+                            },
+                  "review":  {
+                                 "title":  "Validation \u0026 publish",
+                                 "subtitle":  "Review media, payloads and localisation before approving the pack.",
+                                 "checksTitle":  "Checks",
+                                 "approve":  "Approve pack",
+                                 "revalidate":  "Run validation again",
+                                 "passed":  "All checks passed",
+                                 "failed":  "Issues found"
+                             },
+                  "status":  {
+                                 "draft":  "Draft",
+                                 "approved":  "Approved",
+                                 "archived":  "Archived"
+                             },
+                  "editor":  {
+                                 "loading":  "Loading pack...",
+                                 "notFound":  "Pack not found.",
+                                 "title":  "Pack editor",
+                                 "addQuestion":  "Add question",
+                                 "duplicate":  "Duplicate",
+                                 "delete":  "Delete",
+                                 "movePack":  "Move to pack",
+                                 "save":  "Save changes",
+                                 "preview":  "Preview",
+                                 "round":  "Round",
+                                 "question":  "Question",
+                                 "type":  "Type",
+                                 "locale":  "Locale",
+                                 "packMeta":  "Pack metadata",
+                                 "roundMeta":  "Round metadata",
+                                 "payload":  "Payload",
+                                 "validationError":  "Validation error on save",
+                                 "success":  "Changes saved",
+                                 "promptRu":  "Prompt (Russian)",
+                                 "promptEn":  "Prompt (English)",
+                                 "options":  "Options",
+                                 "limitMs":  "Time limit (ms)",
+                                 "explain":  "Require explanation",
+                                 "items":  "Items",
+                                 "hintRu":  "Hint (Russian)",
+                                 "hintEn":  "Hint (English)",
+                                 "toleranceKm":  "Tolerance (km)",
+                                 "answerLat":  "Answer latitude",
+                                 "answerLng":  "Answer longitude",
+                                 "minStake":  "Minimum stake %",
+                                 "maxStake":  "Maximum stake %",
+                                 "clipId":  "Clip ID",
+                                 "stillId":  "Still ID",
+                                 "checkMode":  "Check mode",
+                                 "clipDuration":  "Clip duration (ms)",
+                                 "stepsRu":  "Steps (Russian)",
+                                 "stepsEn":  "Steps (English)",
+                                 "optionsRu":  "Options (Russian)",
+                                 "optionsEn":  "Options (English)",
+                                 "reasonRequired":  "Require justification",
+                                 "mediaBinding":  "Media binding",
+                                 "selectQuestion":  "Select a question to edit"
+                             }
+              },
+    "host":  {
+                 "start":  "Start round",
+                 "next":  "Next round",
+                 "stop":  "Stop",
+                 "reveal":  "Reveal answers",
+                 "dashboard":  {
+                                 "title":  "Game Control Panel",
+                                 "description":  "Manage rounds, teams and gameplay",
+                                 "playersCount":  "Players",
+                                 "roundManagement":  "Round Management",
+                                 "selectPack":  "Select question pack",
+                                 "selectPackPlaceholder":  "Choose pack",
+                                 "selectRound":  "Select round",
+                                 "selectRoundPlaceholder":  "All rounds",
+                                 "loadQuestions":  "Load questions",
+                                 "loading":  "Loading...",
+                                 "currentRound":  "Current round",
+                                 "notSelected":  "Not selected",
+                                 "startRound":  "Start round",
+                                 "starting":  "Starting...",
+                                 "endRound":  "End round",
+                                 "teams":  "Teams",
+                                 "statistics":  "Statistics",
+                                 "totalQuestions":  "Total questions",
+                                 "completedRounds":  "Completed rounds",
+                                 "gameTime":  "Game time",
+                                 "serverTime":  "Server time",
+                                 "loadedQuestions":  "Loaded questions",
+                                 "question":  "Question",
+                                 "noDescription":  "No description",
+                                 "error":  "Error"
+                             },
+                 "roundTimer":  {
+                                 "roundActive":  "Round active",
+                                 "unknownType":  "Unknown type",
+                                 "completed":  "completed",
+                                 "serverSync":  "Server synchronization",
+                                 "synced":  "Synchronized",
+                                 "syncing":  "Synchronizing..."
+                             },
+                 "connectionStatus":  {
+                                 "connected":  "Connected",
+                                 "connecting":  "Connecting...",
+                                 "disconnected":  "Disconnected",
+                                 "unknown":  "Unknown",
+                                 "attempt":  "Attempt"
+                             },
+                 "roundController":  {
+                                 "start":  "Start",
+                                 "tick":  "Tick",
+                                 "finish":  "Finish"
+                             },
+                 "scoreboard":  {
+                                 "title":  "Scoreboard",
+                                 "team":  "Team",
+                                 "score":  "Score"
+                             }
+             },
+    "reconnecting":  {
+                        "title":  "Reconnecting...",
+                        "attempt":  "Attempt",
+                        "retry":  "Retry"
+                    },
+    "accessibility":  {
+                        "skipToContent":  "Skip to main content",
+                        "loading":  "Loading",
+                        "error":  "Error",
+                        "success":  "Success",
+                        "warning":  "Warning",
+                        "info":  "Information",
+                        "close":  "Close",
+                        "open":  "Open",
+                        "expand":  "Expand",
+                        "collapse":  "Collapse",
+                        "next":  "Next",
+                        "previous":  "Previous",
+                        "play":  "Play",
+                        "pause":  "Pause",
+                        "stop":  "Stop",
+                        "volume":  "Volume",
+                        "mute":  "Mute",
+                        "unmute":  "Unmute",
+                        "fullscreen":  "Fullscreen",
+                        "exitFullscreen":  "Exit fullscreen",
+                        "moveUp":  "Move up",
+                        "moveDown":  "Move down",
+                        "select":  "Select",
+                        "deselect":  "Deselect",
+                        "required":  "Required",
+                        "optional":  "Optional",
+                        "invalid":  "Invalid",
+                        "valid":  "Valid"
+                    }
+}

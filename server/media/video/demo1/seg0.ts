@@ -1,0 +1,1 @@
+Mock TS segment (placeholder)

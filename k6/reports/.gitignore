@@ -1,0 +1,7 @@
+# Ignore all generated reports
+*.json
+*.html
+
+# Keep directory structure
+!.gitignore
+!README.md

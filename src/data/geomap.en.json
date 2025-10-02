@@ -1,0 +1,164 @@
+[
+  {
+    "type": "GEOMAP",
+    "locale": "en",
+    "category": "Geography",
+    "difficulty": 5,
+    "payload": {
+      "prompt": "Find Moscow on the map",
+      "answer": {
+        "lat": 55.7558,
+        "lng": 37.6176
+      },
+      "toleranceKm": 100,
+      "explanation": "Moscow is the capital of Russia, located in the central part of the country"
+    },
+    "tags": ["europe", "capitals", "russia"]
+  },
+  {
+    "type": "GEOMAP",
+    "locale": "en",
+    "category": "Geography",
+    "difficulty": 4,
+    "payload": {
+      "prompt": "Find the Eiffel Tower in Paris",
+      "answer": {
+        "lat": 48.8584,
+        "lng": 2.2945
+      },
+      "toleranceKm": 50,
+      "explanation": "The Eiffel Tower is a famous landmark in Paris, built in 1889"
+    },
+    "tags": ["europe", "france", "landmarks"]
+  },
+  {
+    "type": "GEOMAP",
+    "locale": "en",
+    "category": "Geography",
+    "difficulty": 6,
+    "payload": {
+      "prompt": "Find Lake Baikal",
+      "answer": {
+        "lat": 53.5587,
+        "lng": 108.1650
+      },
+      "toleranceKm": 150,
+      "explanation": "Baikal is the deepest lake in the world, located in Siberia"
+    },
+    "tags": ["russia", "lakes", "nature"]
+  },
+  {
+    "type": "GEOMAP",
+    "locale": "en",
+    "category": "Geography",
+    "difficulty": 3,
+    "payload": {
+      "prompt": "Find London on the map",
+      "answer": {
+        "lat": 51.5074,
+        "lng": -0.1278
+      },
+      "toleranceKm": 100,
+      "explanation": "London is the capital of the United Kingdom, located in the southeast"
+    },
+    "tags": ["europe", "capitals", "uk"]
+  },
+  {
+    "type": "GEOMAP",
+    "locale": "en",
+    "category": "Geography",
+    "difficulty": 7,
+    "payload": {
+      "prompt": "Find Machu Picchu in Peru",
+      "answer": {
+        "lat": -13.1631,
+        "lng": -72.5450
+      },
+      "toleranceKm": 50,
+      "explanation": "Machu Picchu is an ancient Incan city in the Andes, one of the New Seven Wonders"
+    },
+    "tags": ["south america", "peru", "landmarks", "history"]
+  },
+  {
+    "type": "GEOMAP",
+    "locale": "en",
+    "category": "Geography",
+    "difficulty": 5,
+    "payload": {
+      "prompt": "Find Tokyo on the map",
+      "answer": {
+        "lat": 35.6762,
+        "lng": 139.6503
+      },
+      "toleranceKm": 100,
+      "explanation": "Tokyo is the capital of Japan, the world's largest metropolis"
+    },
+    "tags": ["asia", "capitals", "japan"]
+  },
+  {
+    "type": "GEOMAP",
+    "locale": "en",
+    "category": "Geography",
+    "difficulty": 8,
+    "payload": {
+      "prompt": "Find Easter Island",
+      "answer": {
+        "lat": -27.1127,
+        "lng": -109.3497
+      },
+      "toleranceKm": 200,
+      "explanation": "Easter Island is famous for its giant stone moai statues"
+    },
+    "tags": ["oceania", "islands", "landmarks"]
+  },
+  {
+    "type": "GEOMAP",
+    "locale": "en",
+    "category": "Geography",
+    "difficulty": 4,
+    "payload": {
+      "prompt": "Find the Pyramids of Giza in Egypt",
+      "answer": {
+        "lat": 29.9792,
+        "lng": 31.1342
+      },
+      "toleranceKm": 50,
+      "explanation": "The Pyramids of Giza are ancient Egyptian pyramids, one of the Seven Wonders of the Ancient World"
+    },
+    "tags": ["africa", "egypt", "landmarks", "history"]
+  },
+  {
+    "type": "GEOMAP",
+    "locale": "en",
+    "category": "Geography",
+    "difficulty": 6,
+    "payload": {
+      "prompt": "Find Sydney in Australia",
+      "answer": {
+        "lat": -33.8688,
+        "lng": 151.2093
+      },
+      "toleranceKm": 100,
+      "explanation": "Sydney is Australia's largest city, famous for its Opera House"
+    },
+    "tags": ["australia", "oceania", "cities"]
+  },
+  {
+    "type": "GEOMAP",
+    "locale": "en",
+    "category": "Geography",
+    "difficulty": 5,
+    "payload": {
+      "prompt": "Find New York on the map",
+      "answer": {
+        "lat": 40.7128,
+        "lng": -74.0060
+      },
+      "toleranceKm": 100,
+      "explanation": "New York is the largest city in the USA, the financial and cultural capital"
+    },
+    "tags": ["north america", "usa", "cities"]
+  }
+]
+
+

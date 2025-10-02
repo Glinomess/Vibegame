@@ -1,0 +1,147 @@
+{
+  "packId": "sample-pack-en-001",
+  "packName": "Educational Pack EN",
+  "description": "Educational questions in English",
+  "questions": [
+    {
+      "type": "BLITZ",
+      "locale": "en",
+      "category": "Geography",
+      "difficulty": 2,
+      "payload": {
+        "prompt": "What is the capital of France?",
+        "options": ["London", "Paris", "Berlin", "Madrid"],
+        "answerIndex": 1,
+        "answer": "Paris",
+        "explanation": "Paris has been the capital of France since the 12th century"
+      },
+      "tags": ["geography", "capitals", "Europe"]
+    },
+    {
+      "type": "BLITZ",
+      "locale": "en",
+      "category": "History",
+      "difficulty": 3,
+      "payload": {
+        "prompt": "In which year did World War II end?",
+        "options": ["1944", "1945", "1946", "1947"],
+        "answerIndex": 1,
+        "answer": "1945",
+        "explanation": "World War II ended in 1945"
+      },
+      "tags": ["history", "world war", "20th century"]
+    },
+    {
+      "type": "FACT_MYTH",
+      "locale": "en",
+      "category": "Science",
+      "difficulty": 4,
+      "payload": {
+        "statement": "The Earth is flat",
+        "isFact": false,
+        "explanation": "The Earth is approximately spherical, not flat",
+        "factLabel": "Fact",
+        "mythLabel": "Myth"
+      },
+      "tags": ["astronomy", "physics", "earth"]
+    },
+    {
+      "type": "TIMELINE",
+      "locale": "en",
+      "category": "History",
+      "difficulty": 5,
+      "payload": {
+        "prompt": "Arrange these events in chronological order",
+        "items": [
+          { "text": "American Civil War", "year": 1861 },
+          { "text": "World War I", "year": 1914 },
+          { "text": "World War II", "year": 1939 },
+          { "text": "Fall of Berlin Wall", "year": 1989 }
+        ]
+      },
+      "tags": ["history", "chronology", "wars"]
+    },
+    {
+      "type": "ODD_ONE_OUT",
+      "locale": "en",
+      "category": "Geography",
+      "difficulty": 3,
+      "payload": {
+        "prompt": "Find the odd one out among these European capitals",
+        "items": ["Paris", "London", "Berlin", "Tokyo"],
+        "oddIndex": 3,
+        "explanation": "Tokyo is the capital of Japan, which is in Asia"
+      },
+      "tags": ["geography", "capitals", "Europe"]
+    },
+    {
+      "type": "COMMON_LINK",
+      "locale": "en",
+      "category": "Literature",
+      "difficulty": 6,
+      "payload": {
+        "prompt": "What do these writers have in common?",
+        "items": ["Shakespeare", "Dickens", "Austen", "Tolkien"],
+        "answer": "English writers",
+        "synonyms": ["British authors", "English literature"],
+        "explanation": "All listed writers are famous English authors"
+      },
+      "tags": ["literature", "writers", "English"]
+    },
+    {
+      "type": "GEOMAP",
+      "locale": "en",
+      "category": "Geography",
+      "difficulty": 4,
+      "payload": {
+        "prompt": "Find London on the map",
+        "answer": { "lat": 51.5074, "lng": -0.1278 },
+        "toleranceKm": 100,
+        "explanation": "London is located in southeastern England"
+      },
+      "tags": ["geography", "map", "London"]
+    },
+    {
+      "type": "BLITZ",
+      "locale": "en",
+      "category": "Mathematics",
+      "difficulty": 2,
+      "payload": {
+        "prompt": "What is 3 + 3?",
+        "options": ["5", "6", "7", "8"],
+        "answerIndex": 1,
+        "answer": "6",
+        "explanation": "3 + 3 = 6"
+      },
+      "tags": ["mathematics", "arithmetic", "basic"]
+    },
+    {
+      "type": "FACT_MYTH",
+      "locale": "en",
+      "category": "Biology",
+      "difficulty": 3,
+      "payload": {
+        "statement": "Humans have 206 bones",
+        "isFact": true,
+        "explanation": "An adult human has 206 bones",
+        "factLabel": "Fact",
+        "mythLabel": "Myth"
+      },
+      "tags": ["biology", "anatomy", "human body"]
+    },
+    {
+      "type": "BLITZ",
+      "locale": "en",
+      "category": "Chemistry",
+      "difficulty": 4,
+      "payload": {
+        "prompt": "What chemical element is represented by the symbol O?",
+        "options": ["Gold", "Oxygen", "Osmium", "Oganesson"],
+        "answerIndex": 1,
+        "answer": "Oxygen",
+        "explanation": "O is the symbol for Oxygen"
+      },
+      "tags": ["chemistry", "elements", "symbols"]
+    }
+  ]
+}

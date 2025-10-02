@@ -1,0 +1,169 @@
+name: E2E Tests with Cypress
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  e2e-tests:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        # Test against multiple browsers
+        browser: [chrome, firefox, edge]
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+
+      - name: Install dependencies
+        run: |
+          pnpm install --frozen-lockfile
+          cd server && pnpm install --frozen-lockfile
+
+      - name: Setup test database
+        run: |
+          cd server
+          pnpm prisma generate
+          pnpm prisma migrate deploy
+
+      - name: Start services
+        run: |
+          # Start backend server
+          cd server
+          pnpm start &
+          SERVER_PID=$!
+          
+          # Wait for server to be ready
+          npx wait-on http://localhost:8787/health --timeout 30000
+          
+          # Start frontend
+          cd ..
+          pnpm build
+          pnpm preview --host 0.0.0.0 --port 5173 &
+          FRONTEND_PID=$!
+          
+          # Wait for frontend to be ready
+          npx wait-on http://localhost:5173 --timeout 30000
+          
+          # Store PIDs for cleanup
+          echo "SERVER_PID=$SERVER_PID" >> $GITHUB_ENV
+          echo "FRONTEND_PID=$FRONTEND_PID" >> $GITHUB_ENV
+
+      - name: Run Cypress tests
+        uses: cypress-io/github-action@v6
+        with:
+          browser: ${{ matrix.browser }}
+          headless: true
+          record: false
+          parallel: false
+          spec: |
+            cypress/e2e/match.spec.ts
+            cypress/e2e/media.spec.ts
+            cypress/e2e/demo-match.cy.js
+            cypress/e2e/media-sync.cy.js
+            cypress/e2e/geomap-comprehensive.cy.js
+            cypress/e2e/final-comprehensive.cy.js
+          config: |
+            baseUrl=http://localhost:5173
+            video=true
+            screenshotOnRunFailure=true
+            defaultCommandTimeout=15000
+            requestTimeout=15000
+            responseTimeout=15000
+            pageLoadTimeout=45000
+            videoCompression=32
+            viewportWidth=1280
+            viewportHeight=720
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cypress-results-${{ matrix.browser }}
+          path: |
+            cypress/videos
+            cypress/screenshots
+            cypress/reports
+
+      - name: Cleanup
+        if: always()
+        run: |
+          kill $SERVER_PID || true
+          kill $FRONTEND_PID || true
+
+  docker-tests:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build test images
+        run: |
+          docker build -f Dockerfile.test -t erudit-frontend-test .
+          docker build -f server/Dockerfile.test -t erudit-backend-test ./server
+
+      - name: Run tests in Docker
+        run: |
+          cd cypress
+          docker-compose -f docker-compose.test.yml up --build --abort-on-container-exit
+          docker-compose -f docker-compose.test.yml down
+
+      - name: Upload Docker test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: docker-test-results
+          path: |
+            cypress/videos
+            cypress/screenshots
+
+  performance-tests:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: |
+          pnpm install --frozen-lockfile
+          cd server && pnpm install --frozen-lockfile
+
+      - name: Run performance tests
+        run: |
+          # Start services
+          cd server && pnpm start &
+          cd .. && pnpm build && pnpm preview --host 0.0.0.0 --port 5173 &
+          
+          # Wait for services
+          npx wait-on http://localhost:8787/health --timeout 30000
+          npx wait-on http://localhost:5173 --timeout 30000
+          
+          # Run performance tests
+          npx cypress run --spec "cypress/e2e/performance.cy.js" --browser chrome --headless

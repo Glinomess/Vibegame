@@ -1,0 +1,13 @@
+[
+  {
+    "clipId": "melody-demo-1",
+    "url": "/media/audio/demo1/stream.m3u8",
+    "answer": {
+      "title": { "en": "Demo Song", "ru": "Демо песня" },
+      "artist": { "en": "House Band", "ru": "House Band" },
+      "year": 2020
+    },
+    "checkMode": "TITLE_OR_ARTIST",
+    "clipDurationMs": 4000
+  }
+]

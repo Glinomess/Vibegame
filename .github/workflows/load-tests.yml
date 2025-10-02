@@ -1,0 +1,195 @@
+name: Load Tests (k6)
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'server/**'
+      - 'k6/**'
+      - '.github/workflows/load-tests.yml'
+  pull_request:
+    branches: [main, develop]
+  schedule:
+    # Run nightly at 2 AM UTC
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      quick_mode:
+        description: 'Run in quick mode'
+        required: false
+        default: 'true'
+        type: boolean
+
+jobs:
+  load-test:
+    name: K6 Load Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: erudit
+          POSTGRES_USER: erudit
+          POSTGRES_PASSWORD: erudit
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 9.0.0
+
+      - name: Install dependencies
+        run: |
+          pnpm install
+          pnpm -C server install
+
+      - name: Setup database
+        working-directory: server
+        env:
+          DATABASE_URL: postgresql://erudit:erudit@localhost:5432/erudit
+        run: |
+          pnpm prisma:generate
+          pnpm prisma:migrate
+
+      - name: Start server
+        working-directory: server
+        env:
+          DATABASE_URL: postgresql://erudit:erudit@localhost:5432/erudit
+          REDIS_URL: redis://localhost:6379
+          PORT: 8787
+          NODE_ENV: test
+        run: |
+          pnpm start &
+          echo "SERVER_PID=$!" >> $GITHUB_ENV
+          sleep 10
+
+      - name: Wait for server to be ready
+        run: |
+          timeout 30 bash -c 'until curl -f http://localhost:8787/api/rooms; do sleep 2; done'
+
+      - name: Install k6
+        run: |
+          wget https://github.com/grafana/k6/releases/download/v0.47.0/k6-v0.47.0-linux-amd64.tar.gz
+          tar -xzf k6-v0.47.0-linux-amd64.tar.gz
+          sudo mv k6 /usr/local/bin/
+          k6 version
+
+      - name: Run k6 load tests
+        env:
+          BASE_URL: http://localhost:8787
+          WS_URL: ws://localhost:8787
+          QUICK_MODE: ${{ github.event.inputs.quick_mode || 'true' }}
+        run: |
+          chmod +x k6/run-all-tests.sh
+          ./k6/run-all-tests.sh
+
+      - name: Generate HTML report
+        if: always()
+        run: |
+          node k6/utils/generate-report.js k6/reports/summary_*.json || true
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-reports
+          path: k6/reports/
+          retention-days: 30
+
+      - name: Comment PR with results
+        if: github.event_name == 'pull_request' && always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            
+            // Find the latest summary JSON
+            const reportsDir = 'k6/reports';
+            const files = fs.readdirSync(reportsDir);
+            const summaryFiles = files.filter(f => f.startsWith('summary_') && f.endsWith('.json'));
+            
+            if (summaryFiles.length === 0) {
+              console.log('No summary files found');
+              return;
+            }
+            
+            const latestSummary = summaryFiles.sort().reverse()[0];
+            const summaryPath = path.join(reportsDir, latestSummary);
+            const summary = JSON.parse(fs.readFileSync(summaryPath, 'utf8'));
+            
+            const status = summary.failed === 0 ? '✅ PASSED' : '❌ FAILED';
+            const emoji = summary.failed === 0 ? '🎉' : '⚠️';
+            
+            let comment = `## ${emoji} K6 Load Test Results\n\n`;
+            comment += `**Status:** ${status}\n`;
+            comment += `**Duration:** ${summary.duration_minutes} minutes\n\n`;
+            comment += `### Summary\n\n`;
+            comment += `| Metric | Value |\n`;
+            comment += `|--------|-------|\n`;
+            comment += `| Passed | ${summary.passed} |\n`;
+            comment += `| Failed | ${summary.failed} |\n`;
+            comment += `| Total | ${summary.total} |\n\n`;
+            comment += `### Test Results\n\n`;
+            
+            for (const [testName, status] of Object.entries(summary.tests)) {
+              const icon = status === 'PASSED' ? '✅' : '❌';
+              comment += `- ${icon} **${testName}**: ${status}\n`;
+            }
+            
+            comment += `\n### Configuration\n\n`;
+            comment += `- Base URL: \`${summary.config.base_url}\`\n`;
+            comment += `- WebSocket URL: \`${summary.config.ws_url}\`\n`;
+            comment += `- Quick Mode: ${summary.config.quick ? 'Yes' : 'No'}\n`;
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });
+
+      - name: Cleanup
+        if: always()
+        run: |
+          if [ ! -z "$SERVER_PID" ]; then
+            kill $SERVER_PID || true
+          fi
+
+      - name: Fail if tests failed
+        if: always()
+        run: |
+          if [ -f k6/reports/summary_*.json ]; then
+            FAILED=$(jq -r '.failed' k6/reports/summary_*.json | tail -1)
+            if [ "$FAILED" != "0" ]; then
+              echo "Load tests failed: $FAILED test(s) failed"
+              exit 1
+            fi
+          fi

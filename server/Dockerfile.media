@@ -1,0 +1,29 @@
+# Dockerfile для медиа-обработки с FFmpeg
+FROM node:18-alpine
+
+# Устанавливаем FFmpeg
+RUN apk add --no-cache ffmpeg
+
+# Устанавливаем рабочую директорию
+WORKDIR /app
+
+# Копируем package.json и package-lock.json
+COPY package*.json ./
+
+# Устанавливаем зависимости
+RUN npm ci --only=production
+
+# Копируем исходный код
+COPY . .
+
+# Создаем папки для медиа
+RUN mkdir -p temp media uploads
+
+# Устанавливаем права доступа
+RUN chmod 755 temp media uploads
+
+# Открываем порт
+EXPOSE 3001
+
+# Запускаем приложение
+CMD ["npm", "start"]

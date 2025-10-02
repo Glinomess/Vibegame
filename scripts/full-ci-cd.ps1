@@ -1,0 +1,183 @@
+# Full CI/CD Pipeline Script
+param(
+    [string]$Environment = "staging",
+    [switch]$SkipTests = $false,
+    [switch]$SkipE2E = $false,
+    [switch]$SkipSmoke = $false,
+    [switch]$SkipNotification = $false,
+    [string]$WebhookUrl = "",
+    [switch]$Force = $false
+)
+
+Write-Host "🚀 Starting full CI/CD pipeline for $Environment environment..." -ForegroundColor Green
+
+# Check if we're in the right directory
+if (-not (Test-Path "package.json")) {
+    Write-Error "❌ Please run this script from the project root directory"
+    exit 1
+}
+
+# Check if Docker is running
+try {
+    docker version | Out-Null
+} catch {
+    Write-Error "❌ Docker is not running. Please start Docker and try again."
+    exit 1
+}
+
+# Determine compose file and port based on environment
+$composeFile = if ($Environment -eq "production") { "docker-compose.yml" } else { "docker-compose.staging.yml" }
+$port = if ($Environment -eq "production") { "3000" } else { "3001" }
+
+Write-Host "🔧 Environment: $Environment" -ForegroundColor Cyan
+Write-Host "📁 Compose file: $composeFile" -ForegroundColor Cyan
+Write-Host "🌐 Port: $port" -ForegroundColor Cyan
+
+# Send start notification
+if (-not $SkipNotification -and $WebhookUrl) {
+    Write-Host "📢 Sending start notification..." -ForegroundColor Yellow
+    & ".\scripts\notify.ps1" -Type "deployment" -Environment $Environment -Status "info" -Message "CI/CD pipeline started" -WebhookUrl $WebhookUrl
+}
+
+# Step 1: Build
+Write-Host "🔨 Step 1: Building application..." -ForegroundColor Yellow
+try {
+    pnpm build
+    if ($LASTEXITCODE -ne 0) {
+        throw "Build failed"
+    }
+    Write-Host "✅ Build completed successfully" -ForegroundColor Green
+} catch {
+    Write-Error "❌ Build failed: $($_.Exception.Message)"
+    if (-not $SkipNotification -and $WebhookUrl) {
+        & ".\scripts\notify.ps1" -Type "deployment" -Environment $Environment -Status "failure" -Message "Build failed: $($_.Exception.Message)" -WebhookUrl $WebhookUrl
+    }
+    exit 1
+}
+
+# Step 2: Unit Tests
+if (-not $SkipTests) {
+    Write-Host "🧪 Step 2: Running unit tests..." -ForegroundColor Yellow
+    try {
+        pnpm test
+        if ($LASTEXITCODE -ne 0) {
+            throw "Unit tests failed"
+        }
+        Write-Host "✅ Unit tests passed" -ForegroundColor Green
+    } catch {
+        Write-Error "❌ Unit tests failed: $($_.Exception.Message)"
+        if (-not $SkipNotification -and $WebhookUrl) {
+            & ".\scripts\notify.ps1" -Type "e2e" -Environment $Environment -Status "failure" -Message "Unit tests failed: $($_.Exception.Message)" -WebhookUrl $WebhookUrl
+        }
+        exit 1
+    }
+} else {
+    Write-Host "⏭️  Step 2: Skipping unit tests" -ForegroundColor Yellow
+}
+
+# Step 3: E2E Tests
+if (-not $SkipE2E) {
+    Write-Host "🧪 Step 3: Running E2E tests..." -ForegroundColor Yellow
+    try {
+        pnpm e2e:run:docker
+        if ($LASTEXITCODE -ne 0) {
+            throw "E2E tests failed"
+        }
+        Write-Host "✅ E2E tests passed" -ForegroundColor Green
+    } catch {
+        Write-Error "❌ E2E tests failed: $($_.Exception.Message)"
+        if (-not $SkipNotification -and $WebhookUrl) {
+            & ".\scripts\notify.ps1" -Type "e2e" -Environment $Environment -Status "failure" -Message "E2E tests failed: $($_.Exception.Message)" -WebhookUrl $WebhookUrl
+        }
+        exit 1
+    }
+} else {
+    Write-Host "⏭️  Step 3: Skipping E2E tests" -ForegroundColor Yellow
+}
+
+# Step 4: Create Backup
+Write-Host "💾 Step 4: Creating backup..." -ForegroundColor Yellow
+try {
+    & ".\scripts\backup.ps1" -Environment $Environment -IncludeDatabase $true -IncludeRedis $true
+    Write-Host "✅ Backup completed successfully" -ForegroundColor Green
+} catch {
+    Write-Warning "⚠️  Backup failed: $($_.Exception.Message)"
+    Write-Host "💡 Continuing with deployment..." -ForegroundColor Yellow
+}
+
+# Step 5: Deploy
+Write-Host "🚀 Step 5: Deploying to $Environment..." -ForegroundColor Yellow
+try {
+    # Stop existing environment
+    Write-Host "🛑 Stopping existing $Environment environment..." -ForegroundColor Yellow
+    docker-compose -f $composeFile down
+
+    # Start environment
+    Write-Host "🚀 Starting $Environment environment..." -ForegroundColor Yellow
+    docker-compose -f $composeFile up -d
+
+    # Wait for services to be ready
+    Write-Host "⏳ Waiting for services to be ready..." -ForegroundColor Yellow
+    Start-Sleep -Seconds 30
+
+    Write-Host "✅ Deployment completed successfully" -ForegroundColor Green
+} catch {
+    Write-Error "❌ Deployment failed: $($_.Exception.Message)"
+    if (-not $SkipNotification -and $WebhookUrl) {
+        & ".\scripts\notify.ps1" -Type "deployment" -Environment $Environment -Status "failure" -Message "Deployment failed: $($_.Exception.Message)" -WebhookUrl $WebhookUrl
+    }
+    exit 1
+}
+
+# Step 6: Health Check
+Write-Host "🏥 Step 6: Running health check..." -ForegroundColor Yellow
+try {
+    & ".\scripts\health-check.ps1" -Environment $Environment -BaseUrl "http://localhost:$port"
+    Write-Host "✅ Health check passed" -ForegroundColor Green
+} catch {
+    Write-Error "❌ Health check failed: $($_.Exception.Message)"
+    if (-not $SkipNotification -and $WebhookUrl) {
+        & ".\scripts\notify.ps1" -Type "health" -Environment $Environment -Status "failure" -Message "Health check failed: $($_.Exception.Message)" -WebhookUrl $WebhookUrl
+    }
+    exit 1
+}
+
+# Step 7: Smoke Tests
+if (-not $SkipSmoke) {
+    Write-Host "🧪 Step 7: Running smoke tests..." -ForegroundColor Yellow
+    try {
+        & ".\scripts\smoke-tests.ps1" -Environment $Environment -BaseUrl "http://localhost:$port"
+        Write-Host "✅ Smoke tests passed" -ForegroundColor Green
+    } catch {
+        Write-Error "❌ Smoke tests failed: $($_.Exception.Message)"
+        if (-not $SkipNotification -and $WebhookUrl) {
+            & ".\scripts\notify.ps1" -Type "smoke" -Environment $Environment -Status "failure" -Message "Smoke tests failed: $($_.Exception.Message)" -WebhookUrl $WebhookUrl
+        }
+        exit 1
+    }
+} else {
+    Write-Host "⏭️  Step 7: Skipping smoke tests" -ForegroundColor Yellow
+}
+
+# Step 8: Send Success Notification
+if (-not $SkipNotification -and $WebhookUrl) {
+    Write-Host "📢 Sending success notification..." -ForegroundColor Yellow
+    & ".\scripts\notify.ps1" -Type "deployment" -Environment $Environment -Status "success" -Message "CI/CD pipeline completed successfully" -WebhookUrl $WebhookUrl
+}
+
+Write-Host "✅ Full CI/CD pipeline completed successfully!" -ForegroundColor Green
+Write-Host "🌐 $Environment URL: http://localhost:$port" -ForegroundColor Cyan
+Write-Host "📊 Health check: http://localhost:$port/api/health" -ForegroundColor Cyan
+Write-Host "📈 Monitor logs: docker-compose -f $composeFile logs -f app" -ForegroundColor Cyan
+
+# Display next steps
+Write-Host "`n📋 Next steps:" -ForegroundColor Cyan
+if ($Environment -eq "staging") {
+    Write-Host "  1. Review staging environment" -ForegroundColor White
+    Write-Host "  2. Run manual tests if needed" -ForegroundColor White
+    Write-Host "  3. Deploy to production when ready" -ForegroundColor White
+} else {
+    Write-Host "  1. Monitor production environment" -ForegroundColor White
+    Write-Host "  2. Check application logs" -ForegroundColor White
+    Write-Host "  3. Verify all features are working" -ForegroundColor White
+}

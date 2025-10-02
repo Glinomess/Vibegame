@@ -1,0 +1,423 @@
+Date : 2025-09-30 02:10:20
+Directory : c:\Users\Dino\erudit-battle
+Total : 308 files,  52556 codes, 3248 comments, 9425 blanks, all 65229 lines
+
+Languages
++--------------------+------------+------------+------------+------------+------------+
+| language           | files      | code       | comment    | blank      | total      |
++--------------------+------------+------------+------------+------------+------------+
+| TypeScript         |        100 |     15,396 |      1,363 |      2,128 |     18,887 |
+| JavaScript         |         61 |     10,269 |      1,213 |      1,076 |     12,558 |
+| YAML               |         10 |     10,047 |         41 |      2,645 |     12,733 |
+| Markdown           |         36 |      6,391 |          0 |      2,059 |      8,450 |
+| PowerShell         |         31 |      4,475 |        476 |        788 |      5,739 |
+| vue                |         38 |      4,123 |         38 |        490 |      4,651 |
+| JSON               |         15 |        791 |          3 |         21 |        815 |
+| Shell Script       |          4 |        483 |         48 |        105 |        636 |
+| HTML               |          2 |        296 |          0 |         41 |        337 |
+| MS SQL             |          3 |        127 |         32 |         42 |        201 |
+| Properties         |          1 |         99 |         34 |         23 |        156 |
+| JSON with Comments |          3 |         52 |          0 |          3 |         55 |
+| PostCSS            |          1 |          4 |          0 |          2 |          6 |
+| XML                |          2 |          2 |          0 |          0 |          2 |
+| Diff               |          1 |          1 |          0 |          2 |          3 |
++--------------------+------------+------------+------------+------------+------------+
+
+Directories
++--------------------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                                                                           | files      | code       | comment    | blank      | total      |
++--------------------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                                                                              |        308 |     52,556 |      3,248 |      9,425 |     65,229 |
+| . (Files)                                                                                                                      |         45 |     12,105 |         52 |      3,508 |     15,665 |
+| .github                                                                                                                        |          4 |        634 |         31 |        129 |        794 |
+| .github\workflows                                                                                                              |          4 |        634 |         31 |        129 |        794 |
+| __mocks__                                                                                                                      |          2 |         15 |          0 |          5 |         20 |
+| __mocks__\@aws-sdk                                                                                                             |          2 |         15 |          0 |          5 |         20 |
+| cypress                                                                                                                        |         18 |      2,757 |        476 |        699 |      3,932 |
+| cypress (Files)                                                                                                                |          3 |        257 |          5 |         74 |        336 |
+| cypress\e2e                                                                                                                    |         13 |      2,275 |        392 |        574 |      3,241 |
+| cypress\support                                                                                                                |          2 |        225 |         79 |         51 |        355 |
+| k6                                                                                                                             |         15 |      3,524 |        270 |        688 |      4,482 |
+| k6 (Files)                                                                                                                     |         12 |      3,063 |        259 |        656 |      3,978 |
+| k6\config                                                                                                                      |          1 |         53 |          0 |          1 |         54 |
+| k6\reports                                                                                                                     |          1 |         29 |          0 |         18 |         47 |
+| k6\utils                                                                                                                       |          1 |        379 |         11 |         13 |        403 |
+| patches                                                                                                                        |          1 |          1 |          0 |          2 |          3 |
+| public                                                                                                                         |          3 |         17 |          0 |          2 |         19 |
+| public (Files)                                                                                                                 |          2 |         12 |          0 |          1 |         13 |
+| public\media                                                                                                                   |          1 |          5 |          0 |          1 |          6 |
+| scripts                                                                                                                        |         40 |      5,128 |        500 |        902 |      6,530 |
+| server                                                                                                                         |         93 |     16,307 |      1,285 |      1,774 |     19,366 |
+| server (Files)                                                                                                                 |          8 |      3,657 |         43 |        873 |      4,573 |
+| server\dist                                                                                                                    |         50 |      6,640 |        696 |          0 |      7,336 |
+| server\dist\prisma                                                                                                             |          2 |         73 |          2 |          0 |         75 |
+| server\dist\src                                                                                                                |         48 |      6,567 |        694 |          0 |      7,261 |
+| server\dist\src (Files)                                                                                                        |          8 |      1,442 |         70 |          0 |      1,512 |
+| server\dist\src\config                                                                                                         |          6 |        373 |         33 |          0 |        406 |
+| server\dist\src\media                                                                                                          |          2 |        249 |         98 |          0 |        347 |
+| server\dist\src\middleware                                                                                                     |          6 |        517 |         49 |          0 |        566 |
+| server\dist\src\routes                                                                                                         |          6 |      1,102 |        119 |          0 |      1,221 |
+| server\dist\src\schemas                                                                                                        |          4 |      1,758 |         36 |          0 |      1,794 |
+| server\dist\src\services                                                                                                       |          2 |        171 |        107 |          0 |        278 |
+| server\dist\src\utils                                                                                                          |         10 |        496 |        140 |          0 |        636 |
+| server\dist\src\validation                                                                                                     |          2 |         83 |          2 |          0 |         85 |
+| server\dist\src\ws                                                                                                             |          2 |        376 |         40 |          0 |        416 |
+| server\media                                                                                                                   |          2 |          2 |          0 |          0 |          2 |
+| server\media\video                                                                                                             |          2 |          2 |          0 |          0 |          2 |
+| server\media\video\demo1                                                                                                       |          2 |          2 |          0 |          0 |          2 |
+| server\prisma                                                                                                                  |          4 |        199 |         32 |         50 |        281 |
+| server\prisma (Files)                                                                                                          |          1 |         72 |          0 |          8 |         80 |
+| server\prisma\migrations                                                                                                       |          3 |        127 |         32 |         42 |        201 |
+| server\prisma\migrations\20250928174404_init                                                                                   |          1 |         85 |         20 |         27 |        132 |
+| server\prisma\migrations\20250929174815_add_locale_to_room                                                                     |          1 |          1 |          1 |          1 |          3 |
+| server\prisma\migrations\20250929201803_add_score_events_and_answers                                                           |          1 |         41 |         11 |         14 |         66 |
+| server\src                                                                                                                     |         25 |      5,134 |        509 |        751 |      6,394 |
+| server\src (Files)                                                                                                             |          4 |      1,441 |         65 |        192 |      1,698 |
+| server\src\config                                                                                                              |          3 |        224 |         27 |         32 |        283 |
+| server\src\examples                                                                                                            |          1 |         58 |          0 |          1 |         59 |
+| server\src\media                                                                                                               |          1 |        226 |         51 |         45 |        322 |
+| server\src\middleware                                                                                                          |          3 |        460 |         43 |         69 |        572 |
+| server\src\routes                                                                                                              |          3 |      1,065 |        113 |        189 |      1,367 |
+| server\src\schemas                                                                                                             |          2 |        665 |         37 |         43 |        745 |
+| server\src\services                                                                                                            |          1 |        152 |         65 |         35 |        252 |
+| server\src\utils                                                                                                               |          5 |        434 |         70 |         80 |        584 |
+| server\src\validation                                                                                                          |          1 |         26 |          0 |          6 |         32 |
+| server\src\ws                                                                                                                  |          1 |        383 |         38 |         59 |        480 |
+| server\tests                                                                                                                   |          4 |        675 |          5 |        100 |        780 |
+| src                                                                                                                            |         75 |      7,986 |        423 |      1,033 |      9,442 |
+| src (Files)                                                                                                                    |         10 |        170 |         15 |         38 |        223 |
+| src\assets                                                                                                                     |          1 |          1 |          0 |          0 |          1 |
+| src\components                                                                                                                 |         24 |      2,413 |         15 |        290 |      2,718 |
+| src\components (Files)                                                                                                         |          3 |        697 |          5 |         76 |        778 |
+| src\components\host                                                                                                            |          4 |        454 |          0 |         32 |        486 |
+| src\components\rounds                                                                                                          |          9 |        910 |          7 |        134 |      1,051 |
+| src\components\shared                                                                                                          |          8 |        352 |          3 |         48 |        403 |
+| src\data                                                                                                                       |          6 |         53 |          0 |          8 |         61 |
+| src\i18n                                                                                                                       |          2 |        444 |          0 |          2 |        446 |
+| src\pages                                                                                                                      |          3 |        420 |          8 |         60 |        488 |
+| src\pages (Files)                                                                                                              |          2 |         12 |          0 |          2 |         14 |
+| src\pages\admin                                                                                                                |          1 |        408 |          8 |         58 |        474 |
+| src\router                                                                                                                     |          1 |         22 |          0 |          3 |         25 |
+| src\stores                                                                                                                     |          7 |      1,232 |        122 |        171 |      1,525 |
+| src\types                                                                                                                      |          1 |        291 |         18 |         19 |        328 |
+| src\utils                                                                                                                      |         13 |      1,746 |        232 |        317 |      2,295 |
+| src\views                                                                                                                      |          7 |      1,194 |         13 |        125 |      1,332 |
+| tests                                                                                                                          |         12 |      4,082 |        211 |        683 |      4,976 |
+| tests (Files)                                                                                                                  |         10 |      2,932 |        198 |        521 |      3,651 |
+| tests\unit                                                                                                                     |          2 |      1,150 |         13 |        162 |      1,325 |
++--------------------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++--------------------------------------------------------------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+
+| filename                                                                                                                       | language           | code       | comment    | blank      | total      |
++--------------------------------------------------------------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+
+| c:\Users\Dino\erudit-battle\.github\workflows\ci-cd.yml                                                                        | YAML               |        269 |         21 |         61 |        351 |
+| c:\Users\Dino\erudit-battle\.github\workflows\cypress-e2e.yml                                                                  | YAML               |        129 |          9 |         30 |        168 |
+| c:\Users\Dino\erudit-battle\.github\workflows\cypress.yml                                                                      | YAML               |         68 |          0 |         11 |         79 |
+| c:\Users\Dino\erudit-battle\.github\workflows\load-tests.yml                                                                   | YAML               |        168 |          1 |         27 |        196 |
+| c:\Users\Dino\erudit-battle\ANALYTICS-SETUP.md                                                                                 | Markdown           |         94 |          0 |         39 |        133 |
+| c:\Users\Dino\erudit-battle\DEPLOYMENT-GUIDE.md                                                                                | Markdown           |        164 |          0 |         75 |        239 |
+| c:\Users\Dino\erudit-battle\DEPLOYMENT-IMPLEMENTATION.md                                                                       | Markdown           |        147 |          0 |         60 |        207 |
+| c:\Users\Dino\erudit-battle\E2E-TESTING-GUIDE.md                                                                               | Markdown           |        249 |          0 |         79 |        328 |
+| c:\Users\Dino\erudit-battle\E2E-TESTS-IMPLEMENTATION.md                                                                        | Markdown           |        182 |          0 |         36 |        218 |
+| c:\Users\Dino\erudit-battle\FAST-RESYNC-IMPLEMENTATION.md                                                                      | Markdown           |        124 |          0 |         39 |        163 |
+| c:\Users\Dino\erudit-battle\LOAD-TEST-ACCEPTANCE.md                                                                            | Markdown           |        272 |          0 |         70 |        342 |
+| c:\Users\Dino\erudit-battle\LOAD-TESTING.md                                                                                    | Markdown           |        312 |          0 |        106 |        418 |
+| c:\Users\Dino\erudit-battle\MEDIA-INFRASTRUCTURE-SUMMARY.md                                                                    | Markdown           |        186 |          0 |         55 |        241 |
+| c:\Users\Dino\erudit-battle\MEDIA-INFRASTRUCTURE.md                                                                            | Markdown           |        283 |          0 |         92 |        375 |
+| c:\Users\Dino\erudit-battle\MEDIA-UPLOAD-API.md                                                                                | Markdown           |        244 |          0 |         77 |        321 |
+| c:\Users\Dino\erudit-battle\MEDIA-UPLOAD-IMPLEMENTATION.md                                                                     | Markdown           |        194 |          0 |         55 |        249 |
+| c:\Users\Dino\erudit-battle\OBSERVABILITY-DASHBOARD-SETUP.md                                                                   | Markdown           |        232 |          0 |        100 |        332 |
+| c:\Users\Dino\erudit-battle\ODD-ONE-OUT-IMPLEMENTATION-SUMMARY.md                                                              | Markdown           |         91 |          0 |         21 |        112 |
+| c:\Users\Dino\erudit-battle\QUICK-START-MEDIA.md                                                                               | Markdown           |        207 |          0 |         69 |        276 |
+| c:\Users\Dino\erudit-battle\README-MEDIA.md                                                                                    | Markdown           |        313 |          0 |        107 |        420 |
+| c:\Users\Dino\erudit-battle\README.md                                                                                          | Markdown           |         72 |          0 |         23 |         95 |
+| c:\Users\Dino\erudit-battle\RECONNECTION-FLOW-IMPLEMENTATION.md                                                                | Markdown           |         85 |          0 |         26 |        111 |
+| c:\Users\Dino\erudit-battle\RECONNECTION-IMPLEMENTATION.md                                                                     | Markdown           |        126 |          0 |         42 |        168 |
+| c:\Users\Dino\erudit-battle\ROLLBACK-PLAN.md                                                                                   | Markdown           |         96 |          0 |         32 |        128 |
+| c:\Users\Dino\erudit-battle\SECURITY-IMPLEMENTATION-5.2.md                                                                     | Markdown           |        162 |          0 |         43 |        205 |
+| c:\Users\Dino\erudit-battle\SECURITY-LEGAL-IMPLEMENTATION.md                                                                   | Markdown           |        198 |          0 |         52 |        250 |
+| c:\Users\Dino\erudit-battle\SENTRY-SETUP.md                                                                                    | Markdown           |        118 |          0 |         52 |        170 |
+| c:\Users\Dino\erudit-battle\SIGNED-URLS-COMPLETION-REPORT.md                                                                   | Markdown           |        144 |          0 |         43 |        187 |
+| c:\Users\Dino\erudit-battle\SIGNED-URLS-IMPLEMENTATION.md                                                                      | Markdown           |        148 |          0 |         67 |        215 |
+| c:\Users\Dino\erudit-battle\TASK-4.3-IMPLEMENTATION-SUMMARY.md                                                                 | Markdown           |        122 |          0 |         46 |        168 |
+| c:\Users\Dino\erudit-battle\TASK-5.3-COMPLETION.md                                                                             | Markdown           |        342 |          0 |         97 |        439 |
+| c:\Users\Dino\erudit-battle\TODO.md                                                                                            | Markdown           |        150 |          0 |         31 |        181 |
+| c:\Users\Dino\erudit-battle\WS-ORCHESTRATION-IMPLEMENTATION.md                                                                 | Markdown           |        371 |          0 |         97 |        468 |
+| c:\Users\Dino\erudit-battle\__mocks__\@aws-sdk\client-s3.js                                                                    | JavaScript         |         12 |          0 |          4 |         16 |
+| c:\Users\Dino\erudit-battle\__mocks__\@aws-sdk\s3-request-presigner.js                                                         | JavaScript         |          3 |          0 |          1 |          4 |
+| c:\Users\Dino\erudit-battle\cypress.config.ts                                                                                  | TypeScript         |         55 |          7 |          5 |         67 |
+| c:\Users\Dino\erudit-battle\cypress\README.md                                                                                  | Markdown           |        184 |          0 |         65 |        249 |
+| c:\Users\Dino\erudit-battle\cypress\docker-compose.test.yml                                                                    | YAML               |         65 |          5 |          8 |         78 |
+| c:\Users\Dino\erudit-battle\cypress\e2e\admin.cy.js                                                                            | JavaScript         |        200 |         17 |         35 |        252 |
+| c:\Users\Dino\erudit-battle\cypress\e2e\common-link.cy.js                                                                      | JavaScript         |        137 |         20 |         22 |        179 |
+| c:\Users\Dino\erudit-battle\cypress\e2e\demo-match.cy.js                                                                       | JavaScript         |        248 |         49 |         57 |        354 |
+| c:\Users\Dino\erudit-battle\cypress\e2e\final-comprehensive.cy.js                                                              | JavaScript         |        430 |         90 |        126 |        646 |
+| c:\Users\Dino\erudit-battle\cypress\e2e\final.cy.js                                                                            | JavaScript         |        141 |         26 |         45 |        212 |
+| c:\Users\Dino\erudit-battle\cypress\e2e\geomap-comprehensive.cy.js                                                             | JavaScript         |        325 |         65 |         90 |        480 |
+| c:\Users\Dino\erudit-battle\cypress\e2e\geomap.cy.js                                                                           | JavaScript         |        136 |         23 |         29 |        188 |
+| c:\Users\Dino\erudit-battle\cypress\e2e\happy.cy.js                                                                            | JavaScript         |         53 |          0 |         12 |         65 |
+| c:\Users\Dino\erudit-battle\cypress\e2e\media-sync.cy.js                                                                       | JavaScript         |        296 |         69 |         86 |        451 |
+| c:\Users\Dino\erudit-battle\cypress\e2e\odd-one-out.cy.js                                                                      | JavaScript         |         48 |          7 |         16 |         71 |
+| c:\Users\Dino\erudit-battle\cypress\e2e\performance.cy.js                                                                      | JavaScript         |        211 |         20 |         47 |        278 |
+| c:\Users\Dino\erudit-battle\cypress\e2e\rounds.cy.ts                                                                           | TypeScript         |         15 |          0 |          2 |         17 |
+| c:\Users\Dino\erudit-battle\cypress\e2e\smoke.cy.js                                                                            | JavaScript         |         35 |          6 |          7 |         48 |
+| c:\Users\Dino\erudit-battle\cypress\support\commands.ts                                                                        | TypeScript         |        170 |         23 |         30 |        223 |
+| c:\Users\Dino\erudit-battle\cypress\support\e2e.ts                                                                             | TypeScript         |         55 |         56 |         21 |        132 |
+| c:\Users\Dino\erudit-battle\cypress\tsconfig.json                                                                              | JSON with Comments |          8 |          0 |          1 |          9 |
+| c:\Users\Dino\erudit-battle\docker-compose.media.yml                                                                           | YAML               |         75 |          5 |          7 |         87 |
+| c:\Users\Dino\erudit-battle\docker-compose.staging.yml                                                                         | YAML               |         56 |          0 |          4 |         60 |
+| c:\Users\Dino\erudit-battle\docker-compose.yml                                                                                 | YAML               |         23 |          0 |          1 |         24 |
+| c:\Users\Dino\erudit-battle\eslint.config.js                                                                                   | JavaScript         |         10 |          1 |          2 |         13 |
+| c:\Users\Dino\erudit-battle\index.html                                                                                         | HTML               |         13 |          0 |          1 |         14 |
+| c:\Users\Dino\erudit-battle\k6\EXAMPLE-OUTPUT.md                                                                               | Markdown           |        231 |          0 |         67 |        298 |
+| c:\Users\Dino\erudit-battle\k6\QUICK-START.md                                                                                  | Markdown           |         59 |          0 |         24 |         83 |
+| c:\Users\Dino\erudit-battle\k6\README.md                                                                                       | Markdown           |        245 |          0 |         81 |        326 |
+| c:\Users\Dino\erudit-battle\k6\TASK-4.3-LOAD-TESTING.md                                                                        | Markdown           |        210 |          0 |         72 |        282 |
+| c:\Users\Dino\erudit-battle\k6\config\thresholds.json                                                                          | JSON               |         53 |          0 |          1 |         54 |
+| c:\Users\Dino\erudit-battle\k6\hls-streaming-test.js                                                                           | JavaScript         |        349 |         39 |         55 |        443 |
+| c:\Users\Dino\erudit-battle\k6\melody-scene-test.js                                                                            | JavaScript         |        397 |         43 |         61 |        501 |
+| c:\Users\Dino\erudit-battle\k6\reports\README.md                                                                               | Markdown           |         29 |          0 |         18 |         47 |
+| c:\Users\Dino\erudit-battle\k6\round-tick-stress-test.js                                                                       | JavaScript         |        282 |         29 |         38 |        349 |
+| c:\Users\Dino\erudit-battle\k6\run-all-tests.ps1                                                                               | PowerShell         |        151 |         13 |         39 |        203 |
+| c:\Users\Dino\erudit-battle\k6\run-all-tests.sh                                                                                | Shell Script       |        169 |         16 |         39 |        224 |
+| c:\Users\Dino\erudit-battle\k6\run-task-4.3.ps1                                                                                | PowerShell         |        272 |         20 |         56 |        348 |
+| c:\Users\Dino\erudit-battle\k6\task-4.3-load-test.js                                                                           | JavaScript         |        521 |         58 |         80 |        659 |
+| c:\Users\Dino\erudit-battle\k6\utils\generate-report.js                                                                        | JavaScript         |        379 |         11 |         13 |        403 |
+| c:\Users\Dino\erudit-battle\k6\websocket-load-test.js                                                                          | JavaScript         |        177 |         41 |         44 |        262 |
+| c:\Users\Dino\erudit-battle\nginx.conf                                                                                         | Properties         |         99 |         34 |         23 |        156 |
+| c:\Users\Dino\erudit-battle\package.json                                                                                       | JSON               |         86 |          0 |          1 |         87 |
+| c:\Users\Dino\erudit-battle\patches\hlsjs-typing.patch                                                                         | Diff               |          1 |          0 |          2 |          3 |
+| c:\Users\Dino\erudit-battle\pnpm-lock.yaml                                                                                     | YAML               |      6,101 |          0 |      1,720 |      7,821 |
+| c:\Users\Dino\erudit-battle\postcss.config.cjs                                                                                 | JavaScript         |          6 |          0 |          1 |          7 |
+| c:\Users\Dino\erudit-battle\public\manifest.webmanifest                                                                        | JSON               |         11 |          0 |          1 |         12 |
+| c:\Users\Dino\erudit-battle\public\media\README.md                                                                             | Markdown           |          5 |          0 |          1 |          6 |
+| c:\Users\Dino\erudit-battle\public\vite.svg                                                                                    | XML                |          1 |          0 |          0 |          1 |
+| c:\Users\Dino\erudit-battle\scripts\backup.ps1                                                                                 | PowerShell         |        116 |         14 |         22 |        152 |
+| c:\Users\Dino\erudit-battle\scripts\ci-cd-complete.ps1                                                                         | PowerShell         |        210 |         25 |         32 |        267 |
+| c:\Users\Dino\erudit-battle\scripts\ci-cd-pipeline.ps1                                                                         | PowerShell         |         72 |         13 |         16 |        101 |
+| c:\Users\Dino\erudit-battle\scripts\ci-cd-ultimate-with-monitoring-and-rollback-and-monitoring-and-rollback-and-monitoring.ps1 | PowerShell         |        221 |         26 |         33 |        280 |
+| c:\Users\Dino\erudit-battle\scripts\ci-cd-ultimate-with-monitoring-and-rollback-and-monitoring-and-rollback.ps1                | PowerShell         |        220 |         26 |         33 |        279 |
+| c:\Users\Dino\erudit-battle\scripts\ci-cd-ultimate-with-monitoring-and-rollback-and-monitoring.ps1                             | PowerShell         |        219 |         26 |         33 |        278 |
+| c:\Users\Dino\erudit-battle\scripts\ci-cd-ultimate-with-monitoring-and-rollback.ps1                                            | PowerShell         |        218 |         26 |         33 |        277 |
+| c:\Users\Dino\erudit-battle\scripts\ci-cd-ultimate-with-monitoring.ps1                                                         | PowerShell         |        217 |         26 |         33 |        276 |
+| c:\Users\Dino\erudit-battle\scripts\ci-cd-ultimate.ps1                                                                         | PowerShell         |        216 |         26 |         33 |        275 |
+| c:\Users\Dino\erudit-battle\scripts\ci-cd-with-monitoring.ps1                                                                  | PowerShell         |        165 |         19 |         23 |        207 |
+| c:\Users\Dino\erudit-battle\scripts\ci-cd-with-rollback.ps1                                                                    | PowerShell         |        199 |         22 |         29 |        250 |
+| c:\Users\Dino\erudit-battle\scripts\cypress-check.cjs                                                                          | JavaScript         |        177 |          1 |         22 |        200 |
+| c:\Users\Dino\erudit-battle\scripts\cypress-cli.cjs                                                                            | JavaScript         |         39 |          0 |          6 |         45 |
+| c:\Users\Dino\erudit-battle\scripts\deploy-production.ps1                                                                      | PowerShell         |        110 |         17 |         20 |        147 |
+| c:\Users\Dino\erudit-battle\scripts\deploy-staging.ps1                                                                         | PowerShell         |         80 |         11 |         15 |        106 |
+| c:\Users\Dino\erudit-battle\scripts\diagnose-cypress.ps1                                                                       | PowerShell         |        161 |          0 |         15 |        176 |
+| c:\Users\Dino\erudit-battle\scripts\full-ci-cd.ps1                                                                             | PowerShell         |        147 |         17 |         20 |        184 |
+| c:\Users\Dino\erudit-battle\scripts\health-check.ps1                                                                           | PowerShell         |         56 |          5 |         16 |         77 |
+| c:\Users\Dino\erudit-battle\scripts\media-setup.ps1                                                                            | PowerShell         |         45 |          6 |         15 |         66 |
+| c:\Users\Dino\erudit-battle\scripts\media-setup.sh                                                                             | Shell Script       |         57 |         11 |         17 |         85 |
+| c:\Users\Dino\erudit-battle\scripts\monitor-with-alerts.ps1                                                                    | PowerShell         |        146 |         17 |         38 |        201 |
+| c:\Users\Dino\erudit-battle\scripts\monitor.ps1                                                                                | PowerShell         |         71 |         11 |         21 |        103 |
+| c:\Users\Dino\erudit-battle\scripts\notify.ps1                                                                                 | PowerShell         |        157 |         10 |         18 |        185 |
+| c:\Users\Dino\erudit-battle\scripts\postinstall.cjs                                                                            | JavaScript         |         20 |          0 |          6 |         26 |
+| c:\Users\Dino\erudit-battle\scripts\preflight-dev.cjs                                                                          | JavaScript         |         33 |          0 |          6 |         39 |
+| c:\Users\Dino\erudit-battle\scripts\preflight-dev.ps1                                                                          | PowerShell         |        106 |          0 |         16 |        122 |
+| c:\Users\Dino\erudit-battle\scripts\preflight-dev.sh                                                                           | Shell Script       |         85 |          1 |         15 |        101 |
+| c:\Users\Dino\erudit-battle\scripts\restore.ps1                                                                                | PowerShell         |        162 |         23 |         27 |        212 |
+| c:\Users\Dino\erudit-battle\scripts\rollback.ps1                                                                               | PowerShell         |        108 |         20 |         21 |        149 |
+| c:\Users\Dino\erudit-battle\scripts\run-cypress-docker.ps1                                                                     | PowerShell         |         71 |          0 |         11 |         82 |
+| c:\Users\Dino\erudit-battle\scripts\run-e2e-comprehensive.ps1                                                                  | PowerShell         |        226 |         20 |         53 |        299 |
+| c:\Users\Dino\erudit-battle\scripts\run-e2e-tests.ps1                                                                          | PowerShell         |        134 |         17 |         28 |        179 |
+| c:\Users\Dino\erudit-battle\scripts\run-e2e-tests.sh                                                                           | Shell Script       |        172 |         20 |         34 |        226 |
+| c:\Users\Dino\erudit-battle\scripts\sentry-deploy.js                                                                           | JavaScript         |         15 |          3 |          8 |         26 |
+| c:\Users\Dino\erudit-battle\scripts\sentry-release.js                                                                          | JavaScript         |         21 |          6 |         11 |         38 |
+| c:\Users\Dino\erudit-battle\scripts\smoke-tests.ps1                                                                            | PowerShell         |         24 |          5 |          9 |         38 |
+| c:\Users\Dino\erudit-battle\scripts\test-media.ps1                                                                             | PowerShell         |        123 |         11 |         23 |        157 |
+| c:\Users\Dino\erudit-battle\scripts\test-reconnection-flow.ps1                                                                 | PowerShell         |         52 |          4 |          7 |         63 |
+| c:\Users\Dino\erudit-battle\scripts\test-server-sync.js                                                                        | JavaScript         |        174 |         15 |         44 |        233 |
+| c:\Users\Dino\erudit-battle\scripts\test-sync.html                                                                             | HTML               |        283 |          0 |         40 |        323 |
+| c:\Users\Dino\erudit-battle\server\dist\prisma\seed.d.ts                                                                       | TypeScript         |          1 |          1 |          0 |          2 |
+| c:\Users\Dino\erudit-battle\server\dist\prisma\seed.js                                                                         | JavaScript         |         72 |          1 |          0 |         73 |
+| c:\Users\Dino\erudit-battle\server\dist\src\config\ffmpeg.d.ts                                                                 | TypeScript         |         78 |          1 |          0 |         79 |
+| c:\Users\Dino\erudit-battle\server\dist\src\config\ffmpeg.js                                                                   | JavaScript         |         82 |          8 |          0 |         90 |
+| c:\Users\Dino\erudit-battle\server\dist\src\config\s3.d.ts                                                                     | TypeScript         |         57 |          1 |          0 |         58 |
+| c:\Users\Dino\erudit-battle\server\dist\src\config\s3.js                                                                       | JavaScript         |         60 |          7 |          0 |         67 |
+| c:\Users\Dino\erudit-battle\server\dist\src\config\sentry.d.ts                                                                 | TypeScript         |         14 |          1 |          0 |         15 |
+| c:\Users\Dino\erudit-battle\server\dist\src\config\sentry.js                                                                   | JavaScript         |         82 |         15 |          0 |         97 |
+| c:\Users\Dino\erudit-battle\server\dist\src\index.d.ts                                                                         | TypeScript         |         19 |          1 |          0 |         20 |
+| c:\Users\Dino\erudit-battle\server\dist\src\index.js                                                                           | JavaScript         |      1,234 |         58 |          0 |      1,292 |
+| c:\Users\Dino\erudit-battle\server\dist\src\media\index.d.ts                                                                   | TypeScript         |         41 |         46 |          0 |         87 |
+| c:\Users\Dino\erudit-battle\server\dist\src\media\index.js                                                                     | JavaScript         |        208 |         52 |          0 |        260 |
+| c:\Users\Dino\erudit-battle\server\dist\src\middleware\media.d.ts                                                              | TypeScript         |         17 |          1 |          0 |         18 |
+| c:\Users\Dino\erudit-battle\server\dist\src\middleware\media.js                                                                | JavaScript         |         92 |          7 |          0 |         99 |
+| c:\Users\Dino\erudit-battle\server\dist\src\middleware\rate-limit.d.ts                                                         | TypeScript         |         21 |          1 |          0 |         22 |
+| c:\Users\Dino\erudit-battle\server\dist\src\middleware\rate-limit.js                                                           | JavaScript         |        150 |         17 |          0 |        167 |
+| c:\Users\Dino\erudit-battle\server\dist\src\middleware\security.d.ts                                                           | TypeScript         |         31 |          1 |          0 |         32 |
+| c:\Users\Dino\erudit-battle\server\dist\src\middleware\security.js                                                             | JavaScript         |        206 |         22 |          0 |        228 |
+| c:\Users\Dino\erudit-battle\server\dist\src\prisma.d.ts                                                                        | TypeScript         |          2 |          1 |          0 |          3 |
+| c:\Users\Dino\erudit-battle\server\dist\src\prisma.js                                                                          | JavaScript         |          2 |          1 |          0 |          3 |
+| c:\Users\Dino\erudit-battle\server\dist\src\redis.d.ts                                                                         | TypeScript         |          2 |          1 |          0 |          3 |
+| c:\Users\Dino\erudit-battle\server\dist\src\redis.js                                                                           | JavaScript         |          5 |          1 |          0 |          6 |
+| c:\Users\Dino\erudit-battle\server\dist\src\routes\admin.d.ts                                                                  | TypeScript         |          3 |          1 |          0 |          4 |
+| c:\Users\Dino\erudit-battle\server\dist\src\routes\admin.js                                                                    | JavaScript         |        646 |         40 |          0 |        686 |
+| c:\Users\Dino\erudit-battle\server\dist\src\routes\feature-flags.d.ts                                                          | TypeScript         |          3 |          1 |          0 |          4 |
+| c:\Users\Dino\erudit-battle\server\dist\src\routes\feature-flags.js                                                            | JavaScript         |        122 |         21 |          0 |        143 |
+| c:\Users\Dino\erudit-battle\server\dist\src\routes\media.d.ts                                                                  | TypeScript         |          3 |          1 |          0 |          4 |
+| c:\Users\Dino\erudit-battle\server\dist\src\routes\media.js                                                                    | JavaScript         |        325 |         55 |          0 |        380 |
+| c:\Users\Dino\erudit-battle\server\dist\src\schemas\question-schemas.d.ts                                                      | TypeScript         |        869 |          1 |          0 |        870 |
+| c:\Users\Dino\erudit-battle\server\dist\src\schemas\question-schemas.js                                                        | JavaScript         |        425 |         16 |          0 |        441 |
+| c:\Users\Dino\erudit-battle\server\dist\src\schemas\questionBase.d.ts                                                          | TypeScript         |        321 |          1 |          0 |        322 |
+| c:\Users\Dino\erudit-battle\server\dist\src\schemas\questionBase.js                                                            | JavaScript         |        143 |         18 |          0 |        161 |
+| c:\Users\Dino\erudit-battle\server\dist\src\scoring.d.ts                                                                       | TypeScript         |         11 |          1 |          0 |         12 |
+| c:\Users\Dino\erudit-battle\server\dist\src\scoring.js                                                                         | JavaScript         |        167 |          6 |          0 |        173 |
+| c:\Users\Dino\erudit-battle\server\dist\src\services\normalize.d.ts                                                            | TypeScript         |         39 |         41 |          0 |         80 |
+| c:\Users\Dino\erudit-battle\server\dist\src\services\normalize.js                                                              | JavaScript         |        132 |         66 |          0 |        198 |
+| c:\Users\Dino\erudit-battle\server\dist\src\utils\analytics.d.ts                                                               | TypeScript         |        106 |          7 |          0 |        113 |
+| c:\Users\Dino\erudit-battle\server\dist\src\utils\analytics.js                                                                 | JavaScript         |         97 |         12 |          0 |        109 |
+| c:\Users\Dino\erudit-battle\server\dist\src\utils\code.d.ts                                                                    | TypeScript         |          1 |          1 |          0 |          2 |
+| c:\Users\Dino\erudit-battle\server\dist\src\utils\code.js                                                                      | JavaScript         |          9 |          1 |          0 |         10 |
+| c:\Users\Dino\erudit-battle\server\dist\src\utils\media-utils.d.ts                                                             | TypeScript         |         22 |         55 |          0 |         77 |
+| c:\Users\Dino\erudit-battle\server\dist\src\utils\media-utils.js                                                               | JavaScript         |        104 |         58 |          0 |        162 |
+| c:\Users\Dino\erudit-battle\server\dist\src\utils\room-state.d.ts                                                              | TypeScript         |         27 |          1 |          0 |         28 |
+| c:\Users\Dino\erudit-battle\server\dist\src\utils\room-state.js                                                                | JavaScript         |         50 |          1 |          0 |         51 |
+| c:\Users\Dino\erudit-battle\server\dist\src\utils\time-sync.d.ts                                                               | TypeScript         |         24 |          1 |          0 |         25 |
+| c:\Users\Dino\erudit-battle\server\dist\src\utils\time-sync.js                                                                 | JavaScript         |         56 |          3 |          0 |         59 |
+| c:\Users\Dino\erudit-battle\server\dist\src\validation\questions.d.ts                                                          | TypeScript         |         58 |          1 |          0 |         59 |
+| c:\Users\Dino\erudit-battle\server\dist\src\validation\questions.js                                                            | JavaScript         |         25 |          1 |          0 |         26 |
+| c:\Users\Dino\erudit-battle\server\dist\src\ws\rounds.d.ts                                                                     | TypeScript         |          3 |          1 |          0 |          4 |
+| c:\Users\Dino\erudit-battle\server\dist\src\ws\rounds.js                                                                       | JavaScript         |        373 |         39 |          0 |        412 |
+| c:\Users\Dino\erudit-battle\server\media\video\demo1\seg0.ts                                                                   | TypeScript         |          1 |          0 |          0 |          1 |
+| c:\Users\Dino\erudit-battle\server\media\video\demo1\seg1.ts                                                                   | TypeScript         |          1 |          0 |          0 |          1 |
+| c:\Users\Dino\erudit-battle\server\package.json                                                                                | JSON               |         42 |          0 |          1 |         43 |
+| c:\Users\Dino\erudit-battle\server\pnpm-lock.yaml                                                                              | YAML               |      3,093 |          0 |        776 |      3,869 |
+| c:\Users\Dino\erudit-battle\server\prisma\migrations\20250928174404_init\migration.sql                                         | MS SQL             |         85 |         20 |         27 |        132 |
+| c:\Users\Dino\erudit-battle\server\prisma\migrations\20250929174815_add_locale_to_room\migration.sql                           | MS SQL             |          1 |          1 |          1 |          3 |
+| c:\Users\Dino\erudit-battle\server\prisma\migrations\20250929201803_add_score_events_and_answers\migration.sql                 | MS SQL             |         41 |         11 |         14 |         66 |
+| c:\Users\Dino\erudit-battle\server\prisma\seed.ts                                                                              | TypeScript         |         72 |          0 |          8 |         80 |
+| c:\Users\Dino\erudit-battle\server\src\config\ffmpeg.ts                                                                        | TypeScript         |         82 |          7 |          8 |         97 |
+| c:\Users\Dino\erudit-battle\server\src\config\s3.ts                                                                            | TypeScript         |         60 |          6 |          8 |         74 |
+| c:\Users\Dino\erudit-battle\server\src\config\sentry.ts                                                                        | TypeScript         |         82 |         14 |         16 |        112 |
+| c:\Users\Dino\erudit-battle\server\src\examples\common-link-questions.json                                                     | JSON               |         58 |          0 |          1 |         59 |
+| c:\Users\Dino\erudit-battle\server\src\index.ts                                                                                | TypeScript         |      1,259 |         60 |        167 |      1,486 |
+| c:\Users\Dino\erudit-battle\server\src\media\index.ts                                                                          | TypeScript         |        226 |         51 |         45 |        322 |
+| c:\Users\Dino\erudit-battle\server\src\middleware\media.ts                                                                     | TypeScript         |         92 |          6 |         13 |        111 |
+| c:\Users\Dino\erudit-battle\server\src\middleware\rate-limit.ts                                                                | TypeScript         |        153 |         16 |         34 |        203 |
+| c:\Users\Dino\erudit-battle\server\src\middleware\security.ts                                                                  | TypeScript         |        215 |         21 |         22 |        258 |
+| c:\Users\Dino\erudit-battle\server\src\prisma.ts                                                                               | TypeScript         |          2 |          0 |          2 |          4 |
+| c:\Users\Dino\erudit-battle\server\src\redis.ts                                                                                | TypeScript         |          5 |          0 |          3 |          8 |
+| c:\Users\Dino\erudit-battle\server\src\routes\admin.ts                                                                         | TypeScript         |        629 |         39 |        100 |        768 |
+| c:\Users\Dino\erudit-battle\server\src\routes\feature-flags.ts                                                                 | TypeScript         |        118 |         20 |         21 |        159 |
+| c:\Users\Dino\erudit-battle\server\src\routes\media.ts                                                                         | TypeScript         |        318 |         54 |         68 |        440 |
+| c:\Users\Dino\erudit-battle\server\src\schemas\question-schemas.ts                                                             | TypeScript         |        510 |         19 |         27 |        556 |
+| c:\Users\Dino\erudit-battle\server\src\schemas\questionBase.ts                                                                 | TypeScript         |        155 |         18 |         16 |        189 |
+| c:\Users\Dino\erudit-battle\server\src\scoring.ts                                                                              | TypeScript         |        175 |          5 |         20 |        200 |
+| c:\Users\Dino\erudit-battle\server\src\services\normalize.ts                                                                   | TypeScript         |        152 |         65 |         35 |        252 |
+| c:\Users\Dino\erudit-battle\server\src\utils\analytics.ts                                                                      | TypeScript         |        201 |         11 |         21 |        233 |
+| c:\Users\Dino\erudit-battle\server\src\utils\code.ts                                                                           | TypeScript         |          9 |          0 |          2 |         11 |
+| c:\Users\Dino\erudit-battle\server\src\utils\media-utils.ts                                                                    | TypeScript         |        102 |         57 |         28 |        187 |
+| c:\Users\Dino\erudit-battle\server\src\utils\room-state.ts                                                                     | TypeScript         |         65 |          0 |         13 |         78 |
+| c:\Users\Dino\erudit-battle\server\src\utils\time-sync.ts                                                                      | TypeScript         |         57 |          2 |         16 |         75 |
+| c:\Users\Dino\erudit-battle\server\src\validation\questions.ts                                                                 | TypeScript         |         26 |          0 |          6 |         32 |
+| c:\Users\Dino\erudit-battle\server\src\ws\rounds.ts                                                                            | TypeScript         |        383 |         38 |         59 |        480 |
+| c:\Users\Dino\erudit-battle\server\test-media-simple.cjs                                                                       | JavaScript         |         79 |          4 |         18 |        101 |
+| c:\Users\Dino\erudit-battle\server\test-media-simple.js                                                                        | JavaScript         |         79 |          4 |         18 |        101 |
+| c:\Users\Dino\erudit-battle\server\test-media-upload.js                                                                        | JavaScript         |         56 |          4 |         10 |         70 |
+| c:\Users\Dino\erudit-battle\server\test-round-orchestration.js                                                                 | JavaScript         |        200 |         23 |         28 |        251 |
+| c:\Users\Dino\erudit-battle\server\test-signed-urls.js                                                                         | JavaScript         |         88 |          8 |         21 |        117 |
+| c:\Users\Dino\erudit-battle\server\tests\admin.test.ts                                                                         | TypeScript         |        325 |          5 |         45 |        375 |
+| c:\Users\Dino\erudit-battle\server\tests\common-link.test.ts                                                                   | TypeScript         |         87 |          0 |         16 |        103 |
+| c:\Users\Dino\erudit-battle\server\tests\scoring.test.ts                                                                       | TypeScript         |        211 |          0 |         25 |        236 |
+| c:\Users\Dino\erudit-battle\server\tests\signed-urls.test.ts                                                                   | TypeScript         |         52 |          0 |         14 |         66 |
+| c:\Users\Dino\erudit-battle\server\tsconfig.json                                                                               | JSON with Comments |         20 |          0 |          1 |         21 |
+| c:\Users\Dino\erudit-battle\src\App.vue                                                                                        | vue                |         25 |          2 |          4 |         31 |
+| c:\Users\Dino\erudit-battle\src\CreateRoom.vue                                                                                 | vue                |         32 |          0 |          4 |         36 |
+| c:\Users\Dino\erudit-battle\src\Landing.vue                                                                                    | vue                |         16 |          0 |          3 |         19 |
+| c:\Users\Dino\erudit-battle\src\Lobby.vue                                                                                      | vue                |         23 |          0 |          4 |         27 |
+| c:\Users\Dino\erudit-battle\src\assets\vue.svg                                                                                 | XML                |          1 |          0 |          0 |          1 |
+| c:\Users\Dino\erudit-battle\src\components\TestAnalytics.vue                                                                   | vue                |        191 |          0 |         14 |        205 |
+| c:\Users\Dino\erudit-battle\src\components\TestObservability.vue                                                               | vue                |        394 |          5 |         42 |        441 |
+| c:\Users\Dino\erudit-battle\src\components\TestSentry.vue                                                                      | vue                |        112 |          0 |         20 |        132 |
+| c:\Users\Dino\erudit-battle\src\components\host\HostDashboard.vue                                                              | vue                |        341 |          0 |         23 |        364 |
+| c:\Users\Dino\erudit-battle\src\components\host\MediaPreview.vue                                                               | vue                |         49 |          0 |          4 |         53 |
+| c:\Users\Dino\erudit-battle\src\components\host\RoundController.vue                                                            | vue                |         10 |          0 |          2 |         12 |
+| c:\Users\Dino\erudit-battle\src\components\host\Scoreboard.vue                                                                 | vue                |         54 |          0 |          3 |         57 |
+| c:\Users\Dino\erudit-battle\src\components\rounds\Blitz.vue                                                                    | vue                |         64 |          0 |          8 |         72 |
+| c:\Users\Dino\erudit-battle\src\components\rounds\CommonLink.vue                                                               | vue                |         98 |          0 |         18 |        116 |
+| c:\Users\Dino\erudit-battle\src\components\rounds\FactMyth.vue                                                                 | vue                |         68 |          0 |          7 |         75 |
+| c:\Users\Dino\erudit-battle\src\components\rounds\Final.vue                                                                    | vue                |        273 |          3 |         33 |        309 |
+| c:\Users\Dino\erudit-battle\src\components\rounds\GeoMap.vue                                                                   | vue                |        159 |          3 |         34 |        196 |
+| c:\Users\Dino\erudit-battle\src\components\rounds\Melody.vue                                                                   | vue                |         44 |          1 |         11 |         56 |
+| c:\Users\Dino\erudit-battle\src\components\rounds\OddOneOut.vue                                                                | vue                |         74 |          0 |          8 |         82 |
+| c:\Users\Dino\erudit-battle\src\components\rounds\Scene.vue                                                                    | vue                |         16 |          0 |          2 |         18 |
+| c:\Users\Dino\erudit-battle\src\components\rounds\Timeline.vue                                                                 | vue                |        114 |          0 |         13 |        127 |
+| c:\Users\Dino\erudit-battle\src\components\shared\AudioPlayer.vue                                                              | vue                |        115 |          0 |         13 |        128 |
+| c:\Users\Dino\erudit-battle\src\components\shared\LanguageSwitch.vue                                                           | vue                |         36 |          0 |          6 |         42 |
+| c:\Users\Dino\erudit-battle\src\components\shared\MapPoint.vue                                                                 | vue                |         13 |          0 |          3 |         16 |
+| c:\Users\Dino\erudit-battle\src\components\shared\QRJoin.vue                                                                   | vue                |         14 |          0 |          2 |         16 |
+| c:\Users\Dino\erudit-battle\src\components\shared\ReconnectionBanner.vue                                                       | vue                |         53 |          3 |          7 |         63 |
+| c:\Users\Dino\erudit-battle\src\components\shared\TeamScore.vue                                                                | vue                |          6 |          0 |          2 |          8 |
+| c:\Users\Dino\erudit-battle\src\components\shared\Timer.vue                                                                    | vue                |         11 |          0 |          3 |         14 |
+| c:\Users\Dino\erudit-battle\src\components\shared\VideoPlayer.vue                                                              | vue                |        104 |          0 |         12 |        116 |
+| c:\Users\Dino\erudit-battle\src\data\blitz.en.json                                                                             | JSON               |          4 |          0 |          2 |          6 |
+| c:\Users\Dino\erudit-battle\src\data\blitz.ru.json                                                                             | JSON               |          4 |          0 |          2 |          6 |
+| c:\Users\Dino\erudit-battle\src\data\factmyth.en.json                                                                          | JSON               |          4 |          0 |          1 |          5 |
+| c:\Users\Dino\erudit-battle\src\data\melody.meta.json                                                                          | JSON               |         13 |          0 |          0 |         13 |
+| c:\Users\Dino\erudit-battle\src\data\scene.meta.json                                                                           | JSON               |          8 |          0 |          2 |         10 |
+| c:\Users\Dino\erudit-battle\src\data\timeline.en.json                                                                          | JSON               |         20 |          0 |          1 |         21 |
+| c:\Users\Dino\erudit-battle\src\env.d.ts                                                                                       | TypeScript         |          5 |          1 |          2 |          8 |
+| c:\Users\Dino\erudit-battle\src\i18n\en.json                                                                                   | JSON               |        222 |          0 |          1 |        223 |
+| c:\Users\Dino\erudit-battle\src\i18n\ru.json                                                                                   | JSON               |        222 |          0 |          1 |        223 |
+| c:\Users\Dino\erudit-battle\src\index.css                                                                                      | PostCSS            |          4 |          0 |          2 |          6 |
+| c:\Users\Dino\erudit-battle\src\main.ts                                                                                        | TypeScript         |         13 |          7 |          6 |         26 |
+| c:\Users\Dino\erudit-battle\src\pages\CreateRoom.vue                                                                           | vue                |          6 |          0 |          1 |          7 |
+| c:\Users\Dino\erudit-battle\src\pages\Landing.vue                                                                              | vue                |          6 |          0 |          1 |          7 |
+| c:\Users\Dino\erudit-battle\src\pages\admin\Import.vue                                                                         | vue                |        408 |          8 |         58 |        474 |
+| c:\Users\Dino\erudit-battle\src\router\index.ts                                                                                | TypeScript         |         22 |          0 |          3 |         25 |
+| c:\Users\Dino\erudit-battle\src\stores\i18n.ts                                                                                 | TypeScript         |         61 |          3 |         13 |         77 |
+| c:\Users\Dino\erudit-battle\src\stores\media.ts                                                                                | TypeScript         |        185 |         16 |         23 |        224 |
+| c:\Users\Dino\erudit-battle\src\stores\questions.ts                                                                            | TypeScript         |         63 |          0 |          4 |         67 |
+| c:\Users\Dino\erudit-battle\src\stores\room.ts                                                                                 | TypeScript         |        279 |          8 |         26 |        313 |
+| c:\Users\Dino\erudit-battle\src\stores\round-orchestrated.ts                                                                   | TypeScript         |        367 |         85 |         74 |        526 |
+| c:\Users\Dino\erudit-battle\src\stores\round.ts                                                                                | TypeScript         |        243 |          9 |         28 |        280 |
+| c:\Users\Dino\erudit-battle\src\stores\score.ts                                                                                | TypeScript         |         34 |          1 |          3 |         38 |
+| c:\Users\Dino\erudit-battle\src\test-analytics.js                                                                              | JavaScript         |         17 |          4 |          6 |         27 |
+| c:\Users\Dino\erudit-battle\src\types.ts                                                                                       | TypeScript         |         30 |          0 |          5 |         35 |
+| c:\Users\Dino\erudit-battle\src\types\ws-events.ts                                                                             | TypeScript         |        291 |         18 |         19 |        328 |
+| c:\Users\Dino\erudit-battle\src\utils\analytics.ts                                                                             | TypeScript         |        298 |         18 |         45 |        361 |
+| c:\Users\Dino\erudit-battle\src\utils\api.ts                                                                                   | TypeScript         |         36 |          0 |          8 |         44 |
+| c:\Users\Dino\erudit-battle\src\utils\feature-flags.ts                                                                         | TypeScript         |         96 |         14 |         19 |        129 |
+| c:\Users\Dino\erudit-battle\src\utils\funnel.ts                                                                                | TypeScript         |         66 |          2 |         10 |         78 |
+| c:\Users\Dino\erudit-battle\src\utils\geo.ts                                                                                   | TypeScript         |         36 |         21 |          8 |         65 |
+| c:\Users\Dino\erudit-battle\src\utils\media.ts                                                                                 | TypeScript         |        190 |         33 |         38 |        261 |
+| c:\Users\Dino\erudit-battle\src\utils\scoring.ts                                                                               | TypeScript         |         29 |          2 |          2 |         33 |
+| c:\Users\Dino\erudit-battle\src\utils\sentry.ts                                                                                | TypeScript         |        132 |         25 |         29 |        186 |
+| c:\Users\Dino\erudit-battle\src\utils\sync-test.ts                                                                             | TypeScript         |         34 |          5 |         10 |         49 |
+| c:\Users\Dino\erudit-battle\src\utils\time.ts                                                                                  | TypeScript         |         50 |          2 |         16 |         68 |
+| c:\Users\Dino\erudit-battle\src\utils\validators.ts                                                                            | TypeScript         |          1 |          0 |          2 |          3 |
+| c:\Users\Dino\erudit-battle\src\utils\ws-orchestration.ts                                                                      | TypeScript         |        458 |         89 |         72 |        619 |
+| c:\Users\Dino\erudit-battle\src\utils\ws.ts                                                                                    | TypeScript         |        320 |         21 |         58 |        399 |
+| c:\Users\Dino\erudit-battle\src\views\Admin.vue                                                                                | vue                |        679 |         12 |         88 |        779 |
+| c:\Users\Dino\erudit-battle\src\views\CreateRoom.vue                                                                           | vue                |         92 |          0 |          5 |         97 |
+| c:\Users\Dino\erudit-battle\src\views\Host.vue                                                                                 | vue                |         35 |          0 |          3 |         38 |
+| c:\Users\Dino\erudit-battle\src\views\JoinRoom.vue                                                                             | vue                |         91 |          0 |          5 |         96 |
+| c:\Users\Dino\erudit-battle\src\views\Landing.vue                                                                              | vue                |         44 |          0 |          3 |         47 |
+| c:\Users\Dino\erudit-battle\src\views\Lobby.vue                                                                                | vue                |         65 |          0 |          3 |         68 |
+| c:\Users\Dino\erudit-battle\src\views\Play.vue                                                                                 | vue                |        188 |          1 |         18 |        207 |
+| c:\Users\Dino\erudit-battle\src\vite-env.d.ts                                                                                  | TypeScript         |          5 |          1 |          2 |          8 |
+| c:\Users\Dino\erudit-battle\tailwind.config.js                                                                                 | JavaScript         |          8 |          1 |          1 |         10 |
+| c:\Users\Dino\erudit-battle\tests\geo.test.ts                                                                                  | TypeScript         |         61 |         11 |         13 |         85 |
+| c:\Users\Dino\erudit-battle\tests\questions.validation.test.ts                                                                 | TypeScript         |         29 |          0 |          6 |         35 |
+| c:\Users\Dino\erudit-battle\tests\round-lifecycle-integration.test.ts                                                          | TypeScript         |        439 |         44 |         74 |        557 |
+| c:\Users\Dino\erudit-battle\tests\rounds-integration.test.ts                                                                   | TypeScript         |        136 |         11 |         23 |        170 |
+| c:\Users\Dino\erudit-battle\tests\scoring.test.ts                                                                              | TypeScript         |        248 |         31 |         64 |        343 |
+| c:\Users\Dino\erudit-battle\tests\time-utils-test.ts                                                                           | TypeScript         |         55 |          2 |         16 |         73 |
+| c:\Users\Dino\erudit-battle\tests\time.test.ts                                                                                 | TypeScript         |        362 |         32 |         96 |        490 |
+| c:\Users\Dino\erudit-battle\tests\unit\schemas.spec.ts                                                                         | TypeScript         |        577 |          3 |         76 |        656 |
+| c:\Users\Dino\erudit-battle\tests\unit\scoring.spec.ts                                                                         | TypeScript         |        573 |         10 |         86 |        669 |
+| c:\Users\Dino\erudit-battle\tests\validation.test.ts                                                                           | TypeScript         |        791 |          9 |         98 |        898 |
+| c:\Users\Dino\erudit-battle\tests\ws-orchestration-simple.test.ts                                                              | TypeScript         |        257 |         21 |         42 |        320 |
+| c:\Users\Dino\erudit-battle\tests\ws-orchestration.test.ts                                                                     | TypeScript         |        554 |         37 |         89 |        680 |
+| c:\Users\Dino\erudit-battle\tsconfig.app.json                                                                                  | JSON               |         21 |          1 |          3 |         25 |
+| c:\Users\Dino\erudit-battle\tsconfig.json                                                                                      | JSON with Comments |         24 |          0 |          1 |         25 |
+| c:\Users\Dino\erudit-battle\tsconfig.node.json                                                                                 | JSON               |         23 |          2 |          3 |         28 |
+| c:\Users\Dino\erudit-battle\vite.config.ts                                                                                     | TypeScript         |         64 |          1 |          2 |         67 |
+| c:\Users\Dino\erudit-battle\vitest.config.ts                                                                                   | TypeScript         |         13 |          0 |          2 |         15 |
+| Total                                                                                                                          |                    |     52,556 |      3,248 |      9,425 |     65,229 |
++--------------------------------------------------------------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+

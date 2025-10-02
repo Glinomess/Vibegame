@@ -1,0 +1,9 @@
+[
+  {
+    "clipId": "demo1",
+    "url": "/media/video/demo1/stream.m3u8",
+    "answer": { "title": {"en":"Demo Movie","ru":"Демо-фильм"} },
+    "checkMode": "TITLE"
+  }
+]
+

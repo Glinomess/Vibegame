@@ -1,0 +1,325 @@
+name: Pack Validation
+
+on:
+  push:
+    paths:
+      - 'server/data/**/*.json'
+      - 'packs/**/*.json'
+      - '.github/workflows/pack-validation.yml'
+  pull_request:
+    paths:
+      - 'server/data/**/*.json'
+      - 'packs/**/*.json'
+      - '.github/workflows/pack-validation.yml'
+  workflow_dispatch:
+    inputs:
+      pack_path:
+        description: 'Path to pack file to validate'
+        required: false
+        default: 'server/data/'
+      strict_mode:
+        description: 'Enable strict mode (fail on warnings)'
+        type: boolean
+        default: false
+
+env:
+  NODE_VERSION: '18'
+  PNPM_VERSION: '9.0.0'
+
+jobs:
+  validate-packs:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: |
+          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - name: Setup pnpm cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build server
+        run: pnpm -C server build
+
+      - name: Setup database
+        run: |
+          # Start PostgreSQL in Docker
+          docker run --name postgres-test -e POSTGRES_PASSWORD=test -e POSTGRES_DB=erudit_test -p 5432:5432 -d postgres:15
+          
+          # Wait for database to be ready
+          sleep 10
+          
+          # Set database URL
+          echo "DATABASE_URL=postgresql://postgres:test@localhost:5432/erudit_test" >> $GITHUB_ENV
+
+      - name: Run database migrations
+        run: |
+          cd server
+          npx prisma migrate deploy
+        env:
+          DATABASE_URL: postgresql://postgres:test@localhost:5432/erudit_test
+
+      - name: Find pack files
+        id: find-packs
+        run: |
+          PACK_PATH="${{ github.event.inputs.pack_path || 'server/data/' }}"
+          echo "Searching for pack files in: $PACK_PATH"
+          
+          # Find all JSON files that look like packs
+          PACK_FILES=$(find $PACK_PATH -name "*.json" -type f | grep -E "(pack|quiz)" | head -10)
+          
+          if [ -z "$PACK_FILES" ]; then
+            echo "No pack files found in $PACK_PATH"
+            echo "pack_files=" >> $GITHUB_OUTPUT
+          else
+            echo "Found pack files:"
+            echo "$PACK_FILES"
+            echo "pack_files<<EOF" >> $GITHUB_OUTPUT
+            echo "$PACK_FILES" >> $GITHUB_OUTPUT
+            echo "EOF" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Validate individual packs
+        id: validate-packs
+        if: steps.find-packs.outputs.pack_files != ''
+        run: |
+          STRICT_MODE="${{ github.event.inputs.strict_mode || 'false' }}"
+          VALIDATION_RESULTS=""
+          OVERALL_SUCCESS=true
+          
+          echo "${{ steps.find-packs.outputs.pack_files }}" | while IFS= read -r pack_file; do
+            if [ -n "$pack_file" ]; then
+              echo "🔍 Validating pack: $pack_file"
+              
+              # Run pack linter
+              if [ "$STRICT_MODE" = "true" ]; then
+                npx ts-node server/src/scripts/pack-linter.ts --pack-path "$pack_file" --strict --format json > "validation_$(basename "$pack_file" .json).json"
+              else
+                npx ts-node server/src/scripts/pack-linter.ts --pack-path "$pack_file" --format json > "validation_$(basename "$pack_file" .json).json"
+              fi
+              
+              # Check if validation was successful
+              if [ $? -ne 0 ]; then
+                echo "❌ Validation failed for $pack_file"
+                OVERALL_SUCCESS=false
+              else
+                echo "✅ Validation passed for $pack_file"
+              fi
+            fi
+          done
+          
+          # Save overall result
+          echo "overall_success=$OVERALL_SUCCESS" >> $GITHUB_OUTPUT
+
+      - name: Generate validation report
+        if: steps.find-packs.outputs.pack_files != ''
+        run: |
+          echo "# 📦 Pack Validation Report" > validation-report.md
+          echo "" >> validation-report.md
+          echo "**Validation Date:** $(date)" >> validation-report.md
+          echo "**Strict Mode:** ${{ github.event.inputs.strict_mode || 'false' }}" >> validation-report.md
+          echo "" >> validation-report.md
+          
+          # Process each validation result
+          for validation_file in validation_*.json; do
+            if [ -f "$validation_file" ]; then
+              pack_name=$(echo "$validation_file" | sed 's/validation_//' | sed 's/.json$//')
+              echo "## Pack: $pack_name" >> validation-report.md
+              echo "" >> validation-report.md
+              
+              # Extract key metrics
+              success=$(jq -r '.success' "$validation_file")
+              total_validations=$(jq -r '.summary.totalValidations' "$validation_file")
+              passed=$(jq -r '.summary.passed' "$validation_file")
+              warnings=$(jq -r '.summary.warnings' "$validation_file")
+              failed=$(jq -r '.summary.failed' "$validation_file")
+              critical_errors=$(jq -r '.summary.criticalErrors' "$validation_file")
+              average_score=$(jq -r '.summary.averageScore' "$validation_file")
+              
+              echo "| Metric | Value |" >> validation-report.md
+              echo "|--------|-------|" >> validation-report.md
+              echo "| Status | $([ "$success" = "true" ] && echo "✅ PASSED" || echo "❌ FAILED") |" >> validation-report.md
+              echo "| Total Validations | $total_validations |" >> validation-report.md
+              echo "| Passed | $passed |" >> validation-report.md
+              echo "| Warnings | $warnings |" >> validation-report.md
+              echo "| Failed | $failed |" >> validation-report.md
+              echo "| Critical Errors | $critical_errors |" >> validation-report.md
+              echo "| Average Score | $average_score% |" >> validation-report.md
+              echo "" >> validation-report.md
+              
+              # Add validation details
+              echo "### Validation Details" >> validation-report.md
+              echo "" >> validation-report.md
+              
+              jq -r '.validations[] | "- **\(.type)**: \(.status) \(if .score then "(\(.score)%)" else "" end)"' "$validation_file" >> validation-report.md
+              echo "" >> validation-report.md
+              
+              # Add issues if any
+              issues=$(jq -r '.validations[] | select(.issues | length > 0) | .type as $type | .issues[] | "- \($type): \(.)"' "$validation_file")
+              if [ -n "$issues" ]; then
+                echo "### Issues Found" >> validation-report.md
+                echo "" >> validation-report.md
+                echo "$issues" >> validation-report.md
+                echo "" >> validation-report.md
+              fi
+            fi
+          done
+
+      - name: Upload validation results
+        if: steps.find-packs.outputs.pack_files != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: pack-validation-results
+          path: |
+            validation_*.json
+            validation-report.md
+          retention-days: 7
+
+      - name: Comment PR with validation results
+        if: github.event_name == 'pull_request' && steps.find-packs.outputs.pack_files != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            
+            // Read validation report
+            const report = fs.readFileSync('validation-report.md', 'utf8');
+            
+            // Create comment
+            const comment = `## 📦 Pack Validation Results
+            
+            ${report}
+            
+            <details>
+            <summary>📊 Detailed Results</summary>
+            
+            ${fs.readdirSync('.')
+              .filter(f => f.startsWith('validation_') && f.endsWith('.json'))
+              .map(f => `### ${f.replace('validation_', '').replace('.json', '')}\n\`\`\`json\n${fs.readFileSync(f, 'utf8')}\n\`\`\``)
+              .join('\n\n')}
+            </details>`;
+            
+            // Post comment
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });
+
+      - name: Check validation results
+        if: steps.find-packs.outputs.pack_files != ''
+        run: |
+          if [ "${{ steps.validate-packs.outputs.overall_success }}" != "true" ]; then
+            echo "❌ Pack validation failed!"
+            exit 1
+          else
+            echo "✅ All pack validations passed!"
+          fi
+
+      - name: Cleanup
+        if: always()
+        run: |
+          # Stop and remove PostgreSQL container
+          docker stop postgres-test || true
+          docker rm postgres-test || true
+
+  # KPI Metrics Job
+  update-kpi-metrics:
+    runs-on: ubuntu-latest
+    needs: validate-packs
+    if: always()
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Download validation results
+        uses: actions/download-artifact@v4
+        with:
+          name: pack-validation-results
+          path: ./validation-results
+
+      - name: Calculate KPI metrics
+        run: |
+          echo "📊 Calculating KPI metrics..."
+          
+          # Count total validations this week
+          TOTAL_VALIDATIONS=0
+          CRITICAL_ERRORS=0
+          
+          if [ -d "./validation-results" ]; then
+            for file in ./validation-results/validation_*.json; do
+              if [ -f "$file" ]; then
+                validations=$(jq -r '.summary.totalValidations' "$file" 2>/dev/null || echo "0")
+                critical=$(jq -r '.summary.criticalErrors' "$file" 2>/dev/null || echo "0")
+                TOTAL_VALIDATIONS=$((TOTAL_VALIDATIONS + validations))
+                CRITICAL_ERRORS=$((CRITICAL_ERRORS + critical))
+              fi
+            done
+          fi
+          
+          echo "Total validations this week: $TOTAL_VALIDATIONS"
+          echo "Critical errors: $CRITICAL_ERRORS"
+          
+          # Check KPI targets
+          if [ $TOTAL_VALIDATIONS -ge 100 ]; then
+            echo "✅ KPI Target Met: 100+ validations per week ($TOTAL_VALIDATIONS)"
+          else
+            echo "⚠️ KPI Target Missed: Need 100+ validations per week (got $TOTAL_VALIDATIONS)"
+          fi
+          
+          if [ $CRITICAL_ERRORS -eq 0 ]; then
+            echo "✅ KPI Target Met: 0 critical errors in production"
+          else
+            echo "❌ KPI Target Missed: Found $CRITICAL_ERRORS critical errors"
+          fi
+          
+          # Save metrics for reporting
+          echo "TOTAL_VALIDATIONS=$TOTAL_VALIDATIONS" >> $GITHUB_ENV
+          echo "CRITICAL_ERRORS=$CRITICAL_ERRORS" >> $GITHUB_ENV
+
+      - name: Update KPI dashboard
+        run: |
+          echo "📈 KPI Metrics Summary:"
+          echo "  - Validations this week: $TOTAL_VALIDATIONS"
+          echo "  - Critical errors: $CRITICAL_ERRORS"
+          echo "  - Target: 100+ validations/week, 0 critical errors"
+          
+          # In a real implementation, this would update a metrics dashboard
+          # For now, we'll just log the results

@@ -1,0 +1,90 @@
+[
+  {
+    "type": "BLITZ",
+    "locale": "ru",
+    "category": "GENERAL",
+    "difficulty": 3,
+    "payload": {
+      "prompt": "Какая столица России?",
+      "options": ["Москва", "Санкт-Петербург", "Новосибирск", "Екатеринбург"],
+      "answerIndex": 0,
+      "answer": "Москва",
+      "explanation": "Москва является столицей России с 1918 года"
+    },
+    "source": "import-example",
+    "tags": ["география", "столицы", "Россия"]
+  },
+  {
+    "type": "FACT_MYTH",
+    "locale": "ru",
+    "category": "SCIENCE",
+    "difficulty": 2,
+    "payload": {
+      "statement": "Земля вращается вокруг Солнца",
+      "isFact": true,
+      "explanation": "Земля действительно вращается вокруг Солнца по эллиптической орбите"
+    },
+    "source": "import-example",
+    "tags": ["астрономия", "планеты"]
+  },
+  {
+    "type": "TIMELINE",
+    "locale": "ru",
+    "category": "HISTORY",
+    "difficulty": 4,
+    "payload": {
+      "prompt": "Расставьте события в хронологическом порядке",
+      "items": [
+        {
+          "id": "1",
+          "label": "Великая Отечественная война",
+          "year": 1941,
+          "description": "Начало войны"
+        },
+        {
+          "id": "2",
+          "label": "Октябрьская революция",
+          "year": 1917,
+          "description": "Революция в России"
+        },
+        {
+          "id": "3",
+          "label": "Полет Гагарина",
+          "year": 1961,
+          "description": "Первый человек в космосе"
+        }
+      ]
+    },
+    "source": "import-example",
+    "tags": ["история", "хронология", "СССР"]
+  },
+  {
+    "type": "ODD_ONE_OUT",
+    "locale": "ru",
+    "category": "GENERAL",
+    "difficulty": 2,
+    "payload": {
+      "prompt": "Найдите лишнее слово",
+      "items": ["яблоко", "банан", "апельсин", "морковь"],
+      "oddIndex": 3,
+      "explanation": "Морковь - это овощ, а остальные - фрукты"
+    },
+    "source": "import-example",
+    "tags": ["логика", "фрукты", "овощи"]
+  },
+  {
+    "type": "COMMON_LINK",
+    "locale": "ru",
+    "category": "GENERAL",
+    "difficulty": 3,
+    "payload": {
+      "prompt": "Что общего между этими словами?",
+      "items": ["ручка", "карандаш", "маркер"],
+      "answer": "письменные принадлежности",
+      "synonyms": ["канцелярия", "письменные инструменты"],
+      "explanation": "Все эти предметы используются для письма"
+    },
+    "source": "import-example",
+    "tags": ["логика", "канцелярия"]
+  }
+]

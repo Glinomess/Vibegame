@@ -1,0 +1,135 @@
+﻿version: '3.9'
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: erudit-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: erudit
+      POSTGRES_USER: erudit
+      POSTGRES_PASSWORD: erudit
+      # Memory optimization for PostgreSQL
+      POSTGRES_INITDB_ARGS: "--data-checksums"
+      # PostgreSQL memory settings
+      POSTGRES_SHARED_BUFFERS: "256MB"
+      POSTGRES_EFFECTIVE_CACHE_SIZE: "1GB"
+      POSTGRES_WORK_MEM: "4MB"
+      POSTGRES_MAINTENANCE_WORK_MEM: "64MB"
+    # Shared memory for PostgreSQL
+    shm_size: 256m
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    # Resource limits for database
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+          cpus: '2.0'
+          pids: 512
+        reservations:
+          memory: 768m
+          cpus: '1.0'
+    # Additional container limits
+    mem_limit: 1g
+    memswap_limit: 2g
+    mem_reservation: 768m
+    cpus: 2.0
+    oom_kill_disable: false
+    # OOM score adjustment (lower = less likely to be killed)
+    oom_score_adj: -500
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+        compress: "true"
+    # Health check
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U erudit -d erudit"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  redis:
+    image: redis:7-alpine
+    container_name: erudit-redis
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "200mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "6379:6379"
+    # Shared memory for Redis
+    shm_size: 64m
+    # Resource limits for Redis
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+          cpus: '0.5'
+          pids: 128
+        reservations:
+          memory: 192m
+          cpus: '0.25'
+    # Additional container limits
+    mem_limit: 256m
+    memswap_limit: 512m
+    mem_reservation: 192m
+    cpus: 0.5
+    oom_kill_disable: false
+    # OOM score adjustment (lower = less likely to be killed)
+    oom_score_adj: -200
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+        compress: "true"
+    # Health check
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  app:
+    image: your-image:latest
+    container_name: erudit-app
+    restart: unless-stopped
+    # Resource limits for app
+    deploy:
+      resources:
+        limits:
+          cpus: '1.5'
+          memory: 512M
+        reservations:
+          memory: 384M
+    # для single-host compose иногда лучше продублировать:
+    mem_limit: 512m
+    memswap_limit: 1g
+    mem_reservation: 384m
+    # OOM score adjustment (lower = less likely to be killed)
+    oom_score_adj: -1000
+    # Shared memory for browsers/Chromium in containers
+    shm_size: 1g
+    # Environment variables for memory optimization and profiling
+    environment:
+      - NODE_OPTIONS=--max-old-space-size=384 --optimize-for-size --inspect=0.0.0.0:9229 --heapsnapshot-signal=SIGUSR2
+      - NODE_ENV=production
+      - HEAP_PROFILING_ENABLED=true
+    # Expose debugging ports
+    ports:
+      - "9229:9229"  # Node.js inspector
+    # Volume for heap dumps
+    volumes:
+      - ./memory-dumps:/app/memory-dumps
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+        compress: "true"
+volumes:
+  postgres-data:

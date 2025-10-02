@@ -1,0 +1,1554 @@
+{
+  "id": "PACK_037",
+  "title": {
+    "ru": "Пак №37 — Смешанная викторина",
+    "en": "Pack #37 — Mixed Quiz"
+  },
+  "locale": "mixed",
+  "rounds": [
+    {
+      "type": "BLITZ",
+      "questions": [
+        {
+          "id": "BLZ_037_01",
+          "type": "BLITZ",
+          "locale": "ru",
+          "category": "geography",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Столица страны: Италия?",
+              "en": "Capital of: Italy?"
+            },
+            "answer": {
+              "title": {
+                "ru": "Рим",
+                "en": "Rome"
+              }
+            },
+            "checkMode": "TITLE_OR_ARTIST",
+            "clipDurationMs": 0
+          },
+          "tags": [
+            "capitals"
+          ]
+        },
+        {
+          "id": "BLZ_037_02",
+          "type": "BLITZ",
+          "locale": "ru",
+          "category": "geography",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Столица страны: Египет?",
+              "en": "Capital of: Egypt?"
+            },
+            "answer": {
+              "title": {
+                "ru": "Каир",
+                "en": "Cairo"
+              }
+            },
+            "checkMode": "TITLE_OR_ARTIST",
+            "clipDurationMs": 0
+          },
+          "tags": [
+            "capitals"
+          ]
+        },
+        {
+          "id": "BLZ_037_03",
+          "type": "BLITZ",
+          "locale": "ru",
+          "category": "geography",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Столица страны: Австралия?",
+              "en": "Capital of: Australia?"
+            },
+            "answer": {
+              "title": {
+                "ru": "Канберра",
+                "en": "Canberra"
+              }
+            },
+            "checkMode": "TITLE_OR_ARTIST",
+            "clipDurationMs": 0
+          },
+          "tags": [
+            "capitals"
+          ]
+        },
+        {
+          "id": "BLZ_037_04",
+          "type": "BLITZ",
+          "locale": "ru",
+          "category": "geography",
+          "difficulty": 2,
+          "payload": {
+            "prompt": {
+              "ru": "Столица страны: Канада?",
+              "en": "Capital of: Canada?"
+            },
+            "answer": {
+              "title": {
+                "ru": "Оттава",
+                "en": "Ottawa"
+              }
+            },
+            "checkMode": "TITLE_OR_ARTIST",
+            "clipDurationMs": 0
+          },
+          "tags": [
+            "capitals"
+          ]
+        },
+        {
+          "id": "BLZ_037_05",
+          "type": "BLITZ",
+          "locale": "ru",
+          "category": "geography",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Столица страны: Франция?",
+              "en": "Capital of: France?"
+            },
+            "answer": {
+              "title": {
+                "ru": "Париж",
+                "en": "Paris"
+              }
+            },
+            "checkMode": "TITLE_OR_ARTIST",
+            "clipDurationMs": 0
+          },
+          "tags": [
+            "capitals"
+          ]
+        },
+        {
+          "id": "BLZ_037_06",
+          "type": "BLITZ",
+          "locale": "ru",
+          "category": "geography",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Столица страны: Бразилия?",
+              "en": "Capital of: Brazil?"
+            },
+            "answer": {
+              "title": {
+                "ru": "Бразилиа",
+                "en": "Brasília"
+              }
+            },
+            "checkMode": "TITLE_OR_ARTIST",
+            "clipDurationMs": 0
+          },
+          "tags": [
+            "capitals"
+          ]
+        },
+        {
+          "id": "BLZ_037_07",
+          "type": "BLITZ",
+          "locale": "ru",
+          "category": "geography",
+          "difficulty": 2,
+          "payload": {
+            "prompt": {
+              "ru": "Столица страны: Япония?",
+              "en": "Capital of: Japan?"
+            },
+            "answer": {
+              "title": {
+                "ru": "Токио",
+                "en": "Tokyo"
+              }
+            },
+            "checkMode": "TITLE_OR_ARTIST",
+            "clipDurationMs": 0
+          },
+          "tags": [
+            "capitals"
+          ]
+        },
+        {
+          "id": "BLZ_037_08",
+          "type": "BLITZ",
+          "locale": "ru",
+          "category": "geography",
+          "difficulty": 2,
+          "payload": {
+            "prompt": {
+              "ru": "Столица страны: Турция?",
+              "en": "Capital of: Turkey?"
+            },
+            "answer": {
+              "title": {
+                "ru": "Анкара",
+                "en": "Ankara"
+              }
+            },
+            "checkMode": "TITLE_OR_ARTIST",
+            "clipDurationMs": 0
+          },
+          "tags": [
+            "capitals"
+          ]
+        },
+        {
+          "id": "BLZ_037_09",
+          "type": "BLITZ",
+          "locale": "ru",
+          "category": "geography",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Столица страны: Германия?",
+              "en": "Capital of: Germany?"
+            },
+            "answer": {
+              "title": {
+                "ru": "Берлин",
+                "en": "Berlin"
+              }
+            },
+            "checkMode": "TITLE_OR_ARTIST",
+            "clipDurationMs": 0
+          },
+          "tags": [
+            "capitals"
+          ]
+        },
+        {
+          "id": "BLZ_037_10",
+          "type": "BLITZ",
+          "locale": "ru",
+          "category": "geography",
+          "difficulty": 2,
+          "payload": {
+            "prompt": {
+              "ru": "Столица страны: Испания?",
+              "en": "Capital of: Spain?"
+            },
+            "answer": {
+              "title": {
+                "ru": "Мадрид",
+                "en": "Madrid"
+              }
+            },
+            "checkMode": "TITLE_OR_ARTIST",
+            "clipDurationMs": 0
+          },
+          "tags": [
+            "capitals"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "FACT_MYTH",
+      "questions": [
+        {
+          "id": "FM_037_01",
+          "type": "FACT_MYTH",
+          "locale": "ru",
+          "category": "science",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Марс ближе к Солнцу, чем Земля.",
+              "en": "Mars is closer to the Sun than Earth."
+            },
+            "answer": {
+              "title": {
+                "ru": "Миф",
+                "en": "Myth"
+              }
+            },
+            "checkMode": "TITLE"
+          },
+          "tags": [
+            "fact_myth"
+          ]
+        },
+        {
+          "id": "FM_037_02",
+          "type": "FACT_MYTH",
+          "locale": "ru",
+          "category": "science",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Человек имеет три лёгких.",
+              "en": "A human has three lungs."
+            },
+            "answer": {
+              "title": {
+                "ru": "Миф",
+                "en": "Myth"
+              }
+            },
+            "checkMode": "TITLE"
+          },
+          "tags": [
+            "fact_myth"
+          ]
+        },
+        {
+          "id": "FM_037_03",
+          "type": "FACT_MYTH",
+          "locale": "ru",
+          "category": "science",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Киви — это фрукт и птица (разные).",
+              "en": "Kiwi is both a fruit and a bird (different things)."
+            },
+            "answer": {
+              "title": {
+                "ru": "Факт",
+                "en": "Fact"
+              }
+            },
+            "checkMode": "TITLE"
+          },
+          "tags": [
+            "fact_myth"
+          ]
+        },
+        {
+          "id": "FM_037_04",
+          "type": "FACT_MYTH",
+          "locale": "ru",
+          "category": "science",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Летучие мыши — это птицы.",
+              "en": "Bats are birds."
+            },
+            "answer": {
+              "title": {
+                "ru": "Миф",
+                "en": "Myth"
+              }
+            },
+            "checkMode": "TITLE"
+          },
+          "tags": [
+            "fact_myth"
+          ]
+        },
+        {
+          "id": "FM_037_05",
+          "type": "FACT_MYTH",
+          "locale": "ru",
+          "category": "science",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Вода кипит при 100°C на уровне моря.",
+              "en": "Water boils at 100°C at sea level."
+            },
+            "answer": {
+              "title": {
+                "ru": "Факт",
+                "en": "Fact"
+              }
+            },
+            "checkMode": "TITLE"
+          },
+          "tags": [
+            "fact_myth"
+          ]
+        },
+        {
+          "id": "FM_037_06",
+          "type": "FACT_MYTH",
+          "locale": "ru",
+          "category": "science",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Солнце — это звезда.",
+              "en": "The Sun is a star."
+            },
+            "answer": {
+              "title": {
+                "ru": "Факт",
+                "en": "Fact"
+              }
+            },
+            "checkMode": "TITLE"
+          },
+          "tags": [
+            "fact_myth"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TIMELINE",
+      "questions": [
+        {
+          "id": "TL_037_01",
+          "type": "TIMELINE",
+          "locale": "ru",
+          "category": "logic",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Жизненный цикл бабочки",
+              "en": "Butterfly life cycle"
+            },
+            "answer": {
+              "title": {
+                "ru": "Правильный порядок",
+                "en": "Correct order"
+              }
+            },
+            "checkMode": "TITLE",
+            "steps": [
+              {
+                "ru": "Яйцо",
+                "en": "Egg"
+              },
+              {
+                "ru": "Гусеница",
+                "en": "Larva"
+              },
+              {
+                "ru": "Куколка",
+                "en": "Pupa"
+              },
+              {
+                "ru": "Бабочка",
+                "en": "Adult"
+              }
+            ]
+          },
+          "tags": [
+            "timeline"
+          ]
+        },
+        {
+          "id": "TL_037_02",
+          "type": "TIMELINE",
+          "locale": "ru",
+          "category": "logic",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Этапы заваривания чая",
+              "en": "Steps of brewing tea"
+            },
+            "answer": {
+              "title": {
+                "ru": "Правильный порядок",
+                "en": "Correct order"
+              }
+            },
+            "checkMode": "TITLE",
+            "steps": [
+              {
+                "ru": "Кипятить воду",
+                "en": "Boil water"
+              },
+              {
+                "ru": "Залить листья",
+                "en": "Pour over leaves"
+              },
+              {
+                "ru": "Настаивать",
+                "en": "Steep"
+              },
+              {
+                "ru": "Подавать",
+                "en": "Serve"
+              }
+            ]
+          },
+          "tags": [
+            "timeline"
+          ]
+        },
+        {
+          "id": "TL_037_03",
+          "type": "TIMELINE",
+          "locale": "ru",
+          "category": "logic",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Этапы заваривания чая",
+              "en": "Steps of brewing tea"
+            },
+            "answer": {
+              "title": {
+                "ru": "Правильный порядок",
+                "en": "Correct order"
+              }
+            },
+            "checkMode": "TITLE",
+            "steps": [
+              {
+                "ru": "Кипятить воду",
+                "en": "Boil water"
+              },
+              {
+                "ru": "Залить листья",
+                "en": "Pour over leaves"
+              },
+              {
+                "ru": "Настаивать",
+                "en": "Steep"
+              },
+              {
+                "ru": "Подавать",
+                "en": "Serve"
+              }
+            ]
+          },
+          "tags": [
+            "timeline"
+          ]
+        },
+        {
+          "id": "TL_037_04",
+          "type": "TIMELINE",
+          "locale": "ru",
+          "category": "logic",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Жизненный цикл бабочки",
+              "en": "Butterfly life cycle"
+            },
+            "answer": {
+              "title": {
+                "ru": "Правильный порядок",
+                "en": "Correct order"
+              }
+            },
+            "checkMode": "TITLE",
+            "steps": [
+              {
+                "ru": "Яйцо",
+                "en": "Egg"
+              },
+              {
+                "ru": "Гусеница",
+                "en": "Larva"
+              },
+              {
+                "ru": "Куколка",
+                "en": "Pupa"
+              },
+              {
+                "ru": "Бабочка",
+                "en": "Adult"
+              }
+            ]
+          },
+          "tags": [
+            "timeline"
+          ]
+        },
+        {
+          "id": "TL_037_05",
+          "type": "TIMELINE",
+          "locale": "ru",
+          "category": "logic",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Жизненный цикл бабочки",
+              "en": "Butterfly life cycle"
+            },
+            "answer": {
+              "title": {
+                "ru": "Правильный порядок",
+                "en": "Correct order"
+              }
+            },
+            "checkMode": "TITLE",
+            "steps": [
+              {
+                "ru": "Яйцо",
+                "en": "Egg"
+              },
+              {
+                "ru": "Гусеница",
+                "en": "Larva"
+              },
+              {
+                "ru": "Куколка",
+                "en": "Pupa"
+              },
+              {
+                "ru": "Бабочка",
+                "en": "Adult"
+              }
+            ]
+          },
+          "tags": [
+            "timeline"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ODD_ONE_OUT",
+      "questions": [
+        {
+          "id": "OOO_037_01",
+          "type": "ODD_ONE_OUT",
+          "locale": "ru",
+          "category": "logic",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Найдите лишнее слово",
+              "en": "Find the odd one out"
+            },
+            "options": {
+              "ru": [
+                "круг",
+                "квадрат",
+                "треугольник",
+                "морковь"
+              ],
+              "en": [
+                "circle",
+                "square",
+                "triangle",
+                "carrot"
+              ]
+            },
+            "oddIndex": 3,
+            "explanation": {
+              "ru": "Морковь — не геометрическая фигура.",
+              "en": "Carrot is not a geometric shape."
+            }
+          },
+          "tags": [
+            "odd_one_out"
+          ]
+        },
+        {
+          "id": "OOO_037_02",
+          "type": "ODD_ONE_OUT",
+          "locale": "ru",
+          "category": "logic",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Найдите лишнее слово",
+              "en": "Find the odd one out"
+            },
+            "options": {
+              "ru": [
+                "круг",
+                "квадрат",
+                "треугольник",
+                "морковь"
+              ],
+              "en": [
+                "circle",
+                "square",
+                "triangle",
+                "carrot"
+              ]
+            },
+            "oddIndex": 3,
+            "explanation": {
+              "ru": "Морковь — не геометрическая фигура.",
+              "en": "Carrot is not a geometric shape."
+            }
+          },
+          "tags": [
+            "odd_one_out"
+          ]
+        },
+        {
+          "id": "OOO_037_03",
+          "type": "ODD_ONE_OUT",
+          "locale": "ru",
+          "category": "logic",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Найдите лишнее слово",
+              "en": "Find the odd one out"
+            },
+            "options": {
+              "ru": [
+                "круг",
+                "квадрат",
+                "треугольник",
+                "морковь"
+              ],
+              "en": [
+                "circle",
+                "square",
+                "triangle",
+                "carrot"
+              ]
+            },
+            "oddIndex": 3,
+            "explanation": {
+              "ru": "Морковь — не геометрическая фигура.",
+              "en": "Carrot is not a geometric shape."
+            }
+          },
+          "tags": [
+            "odd_one_out"
+          ]
+        },
+        {
+          "id": "OOO_037_04",
+          "type": "ODD_ONE_OUT",
+          "locale": "ru",
+          "category": "logic",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Найдите лишнее слово",
+              "en": "Find the odd one out"
+            },
+            "options": {
+              "ru": [
+                "кот",
+                "собака",
+                "лошадь",
+                "яблоко"
+              ],
+              "en": [
+                "cat",
+                "dog",
+                "horse",
+                "apple"
+              ]
+            },
+            "oddIndex": 3,
+            "explanation": {
+              "ru": "Яблоко — не животное.",
+              "en": "Apple is not an animal."
+            }
+          },
+          "tags": [
+            "odd_one_out"
+          ]
+        },
+        {
+          "id": "OOO_037_05",
+          "type": "ODD_ONE_OUT",
+          "locale": "ru",
+          "category": "logic",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Найдите лишнее слово",
+              "en": "Find the odd one out"
+            },
+            "options": {
+              "ru": [
+                "кот",
+                "собака",
+                "лошадь",
+                "яблоко"
+              ],
+              "en": [
+                "cat",
+                "dog",
+                "horse",
+                "apple"
+              ]
+            },
+            "oddIndex": 3,
+            "explanation": {
+              "ru": "Яблоко — не животное.",
+              "en": "Apple is not an animal."
+            }
+          },
+          "tags": [
+            "odd_one_out"
+          ]
+        },
+        {
+          "id": "OOO_037_06",
+          "type": "ODD_ONE_OUT",
+          "locale": "ru",
+          "category": "logic",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Найдите лишнее слово",
+              "en": "Find the odd one out"
+            },
+            "options": {
+              "ru": [
+                "круг",
+                "квадрат",
+                "треугольник",
+                "морковь"
+              ],
+              "en": [
+                "circle",
+                "square",
+                "triangle",
+                "carrot"
+              ]
+            },
+            "oddIndex": 3,
+            "explanation": {
+              "ru": "Морковь — не геометрическая фигура.",
+              "en": "Carrot is not a geometric shape."
+            }
+          },
+          "tags": [
+            "odd_one_out"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "COMMON_LINK",
+      "questions": [
+        {
+          "id": "CL_037_01",
+          "type": "COMMON_LINK",
+          "locale": "ru",
+          "category": "logic",
+          "difficulty": 2,
+          "payload": {
+            "prompt": {
+              "ru": "Какая общая связь?",
+              "en": "What is the common link?"
+            },
+            "items": {
+              "ru": [
+                "скрипка",
+                "виолончель",
+                "альт"
+              ],
+              "en": [
+                "violin",
+                "cello",
+                "viola"
+              ]
+            },
+            "solution": {
+              "ru": "Смычковые инструменты.",
+              "en": "Bowed string instruments."
+            }
+          },
+          "tags": [
+            "common_link"
+          ]
+        },
+        {
+          "id": "CL_037_02",
+          "type": "COMMON_LINK",
+          "locale": "ru",
+          "category": "logic",
+          "difficulty": 2,
+          "payload": {
+            "prompt": {
+              "ru": "Какая общая связь?",
+              "en": "What is the common link?"
+            },
+            "items": {
+              "ru": [
+                "скрипка",
+                "виолончель",
+                "альт"
+              ],
+              "en": [
+                "violin",
+                "cello",
+                "viola"
+              ]
+            },
+            "solution": {
+              "ru": "Смычковые инструменты.",
+              "en": "Bowed string instruments."
+            }
+          },
+          "tags": [
+            "common_link"
+          ]
+        },
+        {
+          "id": "CL_037_03",
+          "type": "COMMON_LINK",
+          "locale": "ru",
+          "category": "logic",
+          "difficulty": 2,
+          "payload": {
+            "prompt": {
+              "ru": "Какая общая связь?",
+              "en": "What is the common link?"
+            },
+            "items": {
+              "ru": [
+                "скрипка",
+                "виолончель",
+                "альт"
+              ],
+              "en": [
+                "violin",
+                "cello",
+                "viola"
+              ]
+            },
+            "solution": {
+              "ru": "Смычковые инструменты.",
+              "en": "Bowed string instruments."
+            }
+          },
+          "tags": [
+            "common_link"
+          ]
+        },
+        {
+          "id": "CL_037_04",
+          "type": "COMMON_LINK",
+          "locale": "ru",
+          "category": "logic",
+          "difficulty": 2,
+          "payload": {
+            "prompt": {
+              "ru": "Какая общая связь?",
+              "en": "What is the common link?"
+            },
+            "items": {
+              "ru": [
+                "HTML",
+                "CSS",
+                "JavaScript"
+              ],
+              "en": [
+                "HTML",
+                "CSS",
+                "JavaScript"
+              ]
+            },
+            "solution": {
+              "ru": "Веб‑технологии фронтенда.",
+              "en": "Frontend web technologies."
+            }
+          },
+          "tags": [
+            "common_link"
+          ]
+        },
+        {
+          "id": "CL_037_05",
+          "type": "COMMON_LINK",
+          "locale": "ru",
+          "category": "logic",
+          "difficulty": 2,
+          "payload": {
+            "prompt": {
+              "ru": "Какая общая связь?",
+              "en": "What is the common link?"
+            },
+            "items": {
+              "ru": [
+                "скрипка",
+                "виолончель",
+                "альт"
+              ],
+              "en": [
+                "violin",
+                "cello",
+                "viola"
+              ]
+            },
+            "solution": {
+              "ru": "Смычковые инструменты.",
+              "en": "Bowed string instruments."
+            }
+          },
+          "tags": [
+            "common_link"
+          ]
+        },
+        {
+          "id": "CL_037_06",
+          "type": "COMMON_LINK",
+          "locale": "ru",
+          "category": "logic",
+          "difficulty": 2,
+          "payload": {
+            "prompt": {
+              "ru": "Какая общая связь?",
+              "en": "What is the common link?"
+            },
+            "items": {
+              "ru": [
+                "HTML",
+                "CSS",
+                "JavaScript"
+              ],
+              "en": [
+                "HTML",
+                "CSS",
+                "JavaScript"
+              ]
+            },
+            "solution": {
+              "ru": "Веб‑технологии фронтенда.",
+              "en": "Frontend web technologies."
+            }
+          },
+          "tags": [
+            "common_link"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "GEOMAP",
+      "questions": [
+        {
+          "id": "GEO_037_01",
+          "type": "GEOMAP",
+          "locale": "ru",
+          "category": "geography",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Укажите на карте: Берлин",
+              "en": "Point on the map: Berlin"
+            },
+            "answer": {
+              "lat": 52.52,
+              "lng": 13.405
+            },
+            "toleranceKm": 25
+          },
+          "tags": [
+            "geomap"
+          ]
+        },
+        {
+          "id": "GEO_037_02",
+          "type": "GEOMAP",
+          "locale": "ru",
+          "category": "geography",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Укажите на карте: Канберра",
+              "en": "Point on the map: Canberra"
+            },
+            "answer": {
+              "lat": -35.2809,
+              "lng": 149.13
+            },
+            "toleranceKm": 100
+          },
+          "tags": [
+            "geomap"
+          ]
+        },
+        {
+          "id": "GEO_037_03",
+          "type": "GEOMAP",
+          "locale": "ru",
+          "category": "geography",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Укажите на карте: Рим",
+              "en": "Point on the map: Rome"
+            },
+            "answer": {
+              "lat": 41.9028,
+              "lng": 12.4964
+            },
+            "toleranceKm": 50
+          },
+          "tags": [
+            "geomap"
+          ]
+        },
+        {
+          "id": "GEO_037_04",
+          "type": "GEOMAP",
+          "locale": "ru",
+          "category": "geography",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Укажите на карте: Анкара",
+              "en": "Point on the map: Ankara"
+            },
+            "answer": {
+              "lat": 39.9334,
+              "lng": 32.8597
+            },
+            "toleranceKm": 25
+          },
+          "tags": [
+            "geomap"
+          ]
+        },
+        {
+          "id": "GEO_037_05",
+          "type": "GEOMAP",
+          "locale": "ru",
+          "category": "geography",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Укажите на карте: Оттава",
+              "en": "Point on the map: Ottawa"
+            },
+            "answer": {
+              "lat": 45.4215,
+              "lng": -75.6972
+            },
+            "toleranceKm": 50
+          },
+          "tags": [
+            "geomap"
+          ]
+        },
+        {
+          "id": "GEO_037_06",
+          "type": "GEOMAP",
+          "locale": "ru",
+          "category": "geography",
+          "difficulty": 1,
+          "payload": {
+            "prompt": {
+              "ru": "Укажите на карте: Токио",
+              "en": "Point on the map: Tokyo"
+            },
+            "answer": {
+              "lat": 35.6895,
+              "lng": 139.6917
+            },
+            "toleranceKm": 50
+          },
+          "tags": [
+            "geomap"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "FINAL",
+      "questions": [
+        {
+          "id": "FIN_037",
+          "type": "FINAL",
+          "locale": "ru",
+          "category": "riddle",
+          "difficulty": 2,
+          "payload": {
+            "prompt": {
+              "ru": "В каком слове пять букв, но произносится за одну? (Подсказка: нота)",
+              "en": "Which word has five letters but is pronounced as one? (Hint: music note)"
+            },
+            "answer": {
+              "title": {
+                "ru": "До-ми-но? (шутка) Правильный ответ: «До» — нота, но задача открытая, примите любое разумное объяснение.",
+                "en": "Trick riddle; accept reasonable explanation about 'Do' (note)."
+              }
+            },
+            "checkMode": "TITLE"
+          },
+          "tags": [
+            "final"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "MELODY",
+      "questions": [
+        {
+          "id": "MEL_037_01",
+          "type": "MELODY",
+          "locale": "ru",
+          "category": "music",
+          "difficulty": 1,
+          "payload": {
+            "clipId": "placeholder-audio-037-01",
+            "prompt": {
+              "ru": "Угадайте мелодию",
+              "en": "Guess the melody"
+            },
+            "answer": {
+              "title": {
+                "ru": "Роялти-фри трек",
+                "en": "Royalty-free track"
+              },
+              "artist": {
+                "ru": "Неизвестен",
+                "en": "Unknown"
+              },
+              "year": 0,
+              "franchise": {
+                "ru": "",
+                "en": ""
+              }
+            },
+            "checkMode": "TITLE_OR_ARTIST",
+            "clipDurationMs": 6917
+          },
+          "tags": [
+            "melody",
+            "stub"
+          ]
+        },
+        {
+          "id": "MEL_037_02",
+          "type": "MELODY",
+          "locale": "ru",
+          "category": "music",
+          "difficulty": 1,
+          "payload": {
+            "clipId": "placeholder-audio-037-02",
+            "prompt": {
+              "ru": "Угадайте мелодию",
+              "en": "Guess the melody"
+            },
+            "answer": {
+              "title": {
+                "ru": "Роялти-фри трек",
+                "en": "Royalty-free track"
+              },
+              "artist": {
+                "ru": "Неизвестен",
+                "en": "Unknown"
+              },
+              "year": 0,
+              "franchise": {
+                "ru": "",
+                "en": ""
+              }
+            },
+            "checkMode": "TITLE_OR_ARTIST",
+            "clipDurationMs": 4659
+          },
+          "tags": [
+            "melody",
+            "stub"
+          ]
+        },
+        {
+          "id": "MEL_037_03",
+          "type": "MELODY",
+          "locale": "ru",
+          "category": "music",
+          "difficulty": 1,
+          "payload": {
+            "clipId": "placeholder-audio-037-03",
+            "prompt": {
+              "ru": "Угадайте мелодию",
+              "en": "Guess the melody"
+            },
+            "answer": {
+              "title": {
+                "ru": "Роялти-фри трек",
+                "en": "Royalty-free track"
+              },
+              "artist": {
+                "ru": "Неизвестен",
+                "en": "Unknown"
+              },
+              "year": 0,
+              "franchise": {
+                "ru": "",
+                "en": ""
+              }
+            },
+            "checkMode": "TITLE_OR_ARTIST",
+            "clipDurationMs": 4461
+          },
+          "tags": [
+            "melody",
+            "stub"
+          ]
+        },
+        {
+          "id": "MEL_037_04",
+          "type": "MELODY",
+          "locale": "ru",
+          "category": "music",
+          "difficulty": 1,
+          "payload": {
+            "clipId": "placeholder-audio-037-04",
+            "prompt": {
+              "ru": "Угадайте мелодию",
+              "en": "Guess the melody"
+            },
+            "answer": {
+              "title": {
+                "ru": "Роялти-фри трек",
+                "en": "Royalty-free track"
+              },
+              "artist": {
+                "ru": "Неизвестен",
+                "en": "Unknown"
+              },
+              "year": 0,
+              "franchise": {
+                "ru": "",
+                "en": ""
+              }
+            },
+            "checkMode": "TITLE_OR_ARTIST",
+            "clipDurationMs": 6188
+          },
+          "tags": [
+            "melody",
+            "stub"
+          ]
+        },
+        {
+          "id": "MEL_037_05",
+          "type": "MELODY",
+          "locale": "ru",
+          "category": "music",
+          "difficulty": 1,
+          "payload": {
+            "clipId": "placeholder-audio-037-05",
+            "prompt": {
+              "ru": "Угадайте мелодию",
+              "en": "Guess the melody"
+            },
+            "answer": {
+              "title": {
+                "ru": "Роялти-фри трек",
+                "en": "Royalty-free track"
+              },
+              "artist": {
+                "ru": "Неизвестен",
+                "en": "Unknown"
+              },
+              "year": 0,
+              "franchise": {
+                "ru": "",
+                "en": ""
+              }
+            },
+            "checkMode": "TITLE_OR_ARTIST",
+            "clipDurationMs": 2726
+          },
+          "tags": [
+            "melody",
+            "stub"
+          ]
+        },
+        {
+          "id": "MEL_037_06",
+          "type": "MELODY",
+          "locale": "ru",
+          "category": "music",
+          "difficulty": 1,
+          "payload": {
+            "clipId": "placeholder-audio-037-06",
+            "prompt": {
+              "ru": "Угадайте мелодию",
+              "en": "Guess the melody"
+            },
+            "answer": {
+              "title": {
+                "ru": "Роялти-фри трек",
+                "en": "Royalty-free track"
+              },
+              "artist": {
+                "ru": "Неизвестен",
+                "en": "Unknown"
+              },
+              "year": 0,
+              "franchise": {
+                "ru": "",
+                "en": ""
+              }
+            },
+            "checkMode": "TITLE_OR_ARTIST",
+            "clipDurationMs": 2081
+          },
+          "tags": [
+            "melody",
+            "stub"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SCENE",
+      "questions": [
+        {
+          "id": "SCN_037_01",
+          "type": "SCENE",
+          "locale": "ru",
+          "category": "video",
+          "difficulty": 1,
+          "payload": {
+            "clipId": "placeholder-video-037-01",
+            "prompt": {
+              "ru": "Угадайте сцену",
+              "en": "Guess the scene"
+            },
+            "answer": {
+              "title": {
+                "ru": "Роялти-фри клип",
+                "en": "Royalty-free clip"
+              },
+              "season": null,
+              "episode": null,
+              "character": {
+                "ru": "",
+                "en": ""
+              },
+              "franchise": {
+                "ru": "",
+                "en": ""
+              }
+            },
+            "checkMode": "TITLE",
+            "clipDurationMs": 6358
+          },
+          "tags": [
+            "scene",
+            "stub"
+          ]
+        },
+        {
+          "id": "SCN_037_02",
+          "type": "SCENE",
+          "locale": "ru",
+          "category": "video",
+          "difficulty": 1,
+          "payload": {
+            "clipId": "placeholder-video-037-02",
+            "prompt": {
+              "ru": "Угадайте сцену",
+              "en": "Guess the scene"
+            },
+            "answer": {
+              "title": {
+                "ru": "Роялти-фри клип",
+                "en": "Royalty-free clip"
+              },
+              "season": null,
+              "episode": null,
+              "character": {
+                "ru": "",
+                "en": ""
+              },
+              "franchise": {
+                "ru": "",
+                "en": ""
+              }
+            },
+            "checkMode": "TITLE",
+            "clipDurationMs": 5237
+          },
+          "tags": [
+            "scene",
+            "stub"
+          ]
+        },
+        {
+          "id": "SCN_037_03",
+          "type": "SCENE",
+          "locale": "ru",
+          "category": "video",
+          "difficulty": 1,
+          "payload": {
+            "clipId": "placeholder-video-037-03",
+            "prompt": {
+              "ru": "Угадайте сцену",
+              "en": "Guess the scene"
+            },
+            "answer": {
+              "title": {
+                "ru": "Роялти-фри клип",
+                "en": "Royalty-free clip"
+              },
+              "season": null,
+              "episode": null,
+              "character": {
+                "ru": "",
+                "en": ""
+              },
+              "franchise": {
+                "ru": "",
+                "en": ""
+              }
+            },
+            "checkMode": "TITLE",
+            "clipDurationMs": 3016
+          },
+          "tags": [
+            "scene",
+            "stub"
+          ]
+        },
+        {
+          "id": "SCN_037_04",
+          "type": "SCENE",
+          "locale": "ru",
+          "category": "video",
+          "difficulty": 1,
+          "payload": {
+            "clipId": "placeholder-video-037-04",
+            "prompt": {
+              "ru": "Угадайте сцену",
+              "en": "Guess the scene"
+            },
+            "answer": {
+              "title": {
+                "ru": "Роялти-фри клип",
+                "en": "Royalty-free clip"
+              },
+              "season": null,
+              "episode": null,
+              "character": {
+                "ru": "",
+                "en": ""
+              },
+              "franchise": {
+                "ru": "",
+                "en": ""
+              }
+            },
+            "checkMode": "TITLE",
+            "clipDurationMs": 7065
+          },
+          "tags": [
+            "scene",
+            "stub"
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "version": 1,
+    "createdAt": "2025-09-30T21:24:46.485048Z",
+    "categories": [
+      "general",
+      "logic",
+      "geography",
+      "media"
+    ],
+    "notes": "Media items use placeholder clipIds. Replace via admin after uploading royalty-free assets."
+  }
+}

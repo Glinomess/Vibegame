@@ -1,0 +1,160 @@
+{
+  "id": "pack-001-sample",
+  "name": "Sample Questions Pack",
+  "description": "A sample pack for testing the import functionality",
+  "locale": "ru",
+  "version": "1.0.0",
+  "author": "Test Author",
+  "category": "general",
+  "tags": ["test", "sample", "general"],
+  "difficulty": 2,
+  "questions": [
+    {
+      "id": "q-001-blitz",
+      "type": "BLITZ",
+      "locale": "ru",
+      "category": "general",
+      "difficulty": 1,
+      "payload": {
+        "prompt": {
+          "ru": "Какая столица России?",
+          "en": "What is the capital of Russia?"
+        },
+        "options": {
+          "ru": ["Москва", "Санкт-Петербург", "Новосибирск", "Екатеринбург"],
+          "en": ["Moscow", "Saint Petersburg", "Novosibirsk", "Yekaterinburg"]
+        },
+        "answerIndex": 0,
+        "explanation": {
+          "ru": "Москва является столицей России с 1918 года.",
+          "en": "Moscow has been the capital of Russia since 1918."
+        },
+        "timeLimit": 15000
+      },
+      "source": "test",
+      "tags": ["geography", "russia"]
+    },
+    {
+      "id": "q-002-fact-myth",
+      "type": "FACT_MYTH",
+      "locale": "ru",
+      "category": "science",
+      "difficulty": 2,
+      "payload": {
+        "statement": {
+          "ru": "Земля вращается вокруг Солнца",
+          "en": "Earth revolves around the Sun"
+        },
+        "isFact": true,
+        "explanation": {
+          "ru": "Земля действительно вращается вокруг Солнца по эллиптической орбите.",
+          "en": "Earth indeed revolves around the Sun in an elliptical orbit."
+        },
+        "factLabel": {
+          "ru": "Факт",
+          "en": "Fact"
+        },
+        "mythLabel": {
+          "ru": "Миф",
+          "en": "Myth"
+        },
+        "timeLimit": 30000
+      },
+      "source": "test",
+      "tags": ["astronomy", "science"]
+    },
+    {
+      "id": "q-003-timeline",
+      "type": "TIMELINE",
+      "locale": "ru",
+      "category": "history",
+      "difficulty": 3,
+      "payload": {
+        "prompt": {
+          "ru": "Расположите события в хронологическом порядке:",
+          "en": "Arrange the events in chronological order:"
+        },
+        "items": [
+          {
+            "id": "item-1",
+            "label": {
+              "ru": "Великая Отечественная война",
+              "en": "Great Patriotic War"
+            },
+            "year": 1941,
+            "description": {
+              "ru": "Начало Великой Отечественной войны",
+              "en": "Start of the Great Patriotic War"
+            }
+          },
+          {
+            "id": "item-2",
+            "label": {
+              "ru": "Октябрьская революция",
+              "en": "October Revolution"
+            },
+            "year": 1917,
+            "description": {
+              "ru": "Октябрьская революция в России",
+              "en": "October Revolution in Russia"
+            }
+          },
+          {
+            "id": "item-3",
+            "label": {
+              "ru": "Распад СССР",
+              "en": "Dissolution of the USSR"
+            },
+            "year": 1991,
+            "description": {
+              "ru": "Распад Советского Союза",
+              "en": "Dissolution of the Soviet Union"
+            }
+          }
+        ],
+        "timeLimit": 120000
+      },
+      "source": "test",
+      "tags": ["history", "russia", "timeline"]
+    }
+  ],
+  "config": {
+    "rounds": [
+      {
+        "type": "BLITZ",
+        "count": 1,
+        "order": 1
+      },
+      {
+        "type": "FACT_MYTH",
+        "count": 1,
+        "order": 2
+      },
+      {
+        "type": "TIMELINE",
+        "count": 1,
+        "order": 3
+      }
+    ],
+    "scoring": {
+      "baseScore": 10,
+      "timeBonus": true,
+      "difficultyMultiplier": true
+    },
+    "timing": {
+      "blitzDuration": 15000,
+      "factMythDuration": 30000,
+      "timelineDuration": 120000
+    }
+  },
+  "media": {
+    "required": [],
+    "optional": [],
+    "placeholders": []
+  },
+  "validation": {
+    "isValid": true,
+    "errors": [],
+    "warnings": []
+  }
+}

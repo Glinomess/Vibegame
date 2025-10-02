@@ -1,0 +1,58 @@
+[
+  {
+    "type": "COMMON_LINK",
+    "locale": "ru",
+    "category": "animals",
+    "difficulty": 3,
+    "payload": {
+      "prompt": "Найдите общую связь между элементами:",
+      "items": ["собака", "кошка", "лошадь", "корова"],
+      "answer": "домашние животные",
+      "synonyms": ["животные", "питомцы", "домашние питомцы", "pets", "domestic animals"],
+      "hint": "Они живут рядом с человеком и помогают ему",
+      "explanation": "Все перечисленные животные являются домашними - их приручил человек для различных целей."
+    }
+  },
+  {
+    "type": "COMMON_LINK",
+    "locale": "ru",
+    "category": "colors",
+    "difficulty": 2,
+    "payload": {
+      "prompt": "Что общего у этих слов:",
+      "items": ["красный", "синий", "зеленый", "желтый"],
+      "answer": "основные цвета",
+      "synonyms": ["цвета", "краски", "primary colors", "базовые цвета"],
+      "hint": "Это основа для всех остальных оттенков",
+      "explanation": "Это основные цвета цветового спектра, из которых можно получить все остальные цвета."
+    }
+  },
+  {
+    "type": "COMMON_LINK",
+    "locale": "ru",
+    "category": "professions",
+    "difficulty": 4,
+    "payload": {
+      "prompt": "Найдите общую связь:",
+      "items": ["врач", "учитель", "повар", "полицейский"],
+      "answer": "профессии",
+      "synonyms": ["работа", "специальность", "occupation", "job", "career"],
+      "hint": "Это то, чем люди зарабатывают на жизнь",
+      "explanation": "Все перечисленные слова обозначают различные профессии - виды трудовой деятельности людей."
+    }
+  },
+  {
+    "type": "COMMON_LINK",
+    "locale": "en",
+    "category": "emotions",
+    "difficulty": 3,
+    "payload": {
+      "prompt": "What do these words have in common:",
+      "items": ["happiness", "sadness", "anger", "fear"],
+      "answer": "emotions",
+      "synonyms": ["feelings", "moods", "эмоции", "чувства"],
+      "hint": "They describe how people feel inside",
+      "explanation": "These are all basic human emotions that people experience in different situations."
+    }
+  }
+]

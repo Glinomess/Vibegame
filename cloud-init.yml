@@ -1,0 +1,37 @@
+#cloud-config
+package_update: true
+packages: [ca-certificates, curl, gnupg]
+runcmd:
+  - sysctl -w vm.swappiness=30
+  - sh -c 'echo "vm.swappiness=30" > /etc/sysctl.d/99-swappiness.conf'
+  - fallocate -l 8G /swapfile
+  - chmod 600 /swapfile
+  - mkswap /swapfile
+  - sh -c 'echo "/swapfile none swap sw 0 0" >> /etc/fstab'
+  - swapon -a
+  # docker repo
+  - install -m 0755 -d /etc/apt/keyrings
+  - curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+  - sh -c 'echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(. /etc/os-release; echo $VERSION_CODENAME) stable" > /etc/apt/sources.list.d/docker.list'
+  - apt-get update
+  - apt-get install -y docker-ce docker-ce-cli containerd.io
+  - |
+    cat >/etc/docker/daemon.json <<'EOF'
+    {
+      "log-driver": "json-file",
+      "log-opts": { "max-size": "10m", "max-file": "3" },
+      "storage-driver": "overlay2",
+      "exec-opts": ["native.cgroupdriver=systemd"]
+    }
+    EOF
+  - systemctl enable --now docker
+  - mkdir -p /etc/systemd/system/docker.service.d
+  - |
+    cat >/etc/systemd/system/docker.service.d/override.conf <<'EOF'
+    [Service]
+    MemoryHigh=80%
+    MemoryMax=90%
+    CPUQuota=200%
+    EOF
+  - systemctl daemon-reload
+  - systemctl restart docker

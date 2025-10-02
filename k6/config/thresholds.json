@@ -1,0 +1,53 @@
+{
+  "task_4_3": {
+    "description": "Task 4.3 Load Testing Requirements",
+    "round_tick_latency_p95": 200,
+    "round_tick_latency_p99": 200,
+    "round_tick_latency_max": 500,
+    "ticks_over_200ms_max": 20,
+    "connection_success_rate": 0.95,
+    "room_join_success_rate": 0.95,
+    "ws_errors_max": 50,
+    "media_quality_rate": 0.95,
+    "media_sync_latency_p95": 300,
+    "media_errors_max": 25,
+    "buffering_events_max": 15
+  },
+  "websocket": {
+    "connection_success_rate": 0.95,
+    "room_join_success_rate": 0.95,
+    "ws_errors_max": 50,
+    "tick_latency_p95": 200,
+    "tick_latency_p99": 200
+  },
+  "round_tick": {
+    "tick_latency_p50": 50,
+    "tick_latency_p95": 150,
+    "tick_latency_p99": 200,
+    "tick_latency_max": 500,
+    "tick_jitter_p95": 100,
+    "tick_consistency_rate": 0.95,
+    "ticks_late_max": 20,
+    "ticks_missed_max": 10
+  },
+  "hls_streaming": {
+    "manifest_load_time_p95": 500,
+    "manifest_load_time_p99": 1000,
+    "segment_load_time_p95": 1000,
+    "segment_load_time_p99": 2000,
+    "stream_quality_rate": 0.95,
+    "hls_errors_max": 50,
+    "buffering_events_max": 25,
+    "media_sync_latency_p95": 300
+  },
+  "melody_scene": {
+    "manifest_load_time_p95": 500,
+    "manifest_load_time_p99": 1000,
+    "segment_load_time_p95": 1000,
+    "segment_load_time_p99": 2000,
+    "media_quality_rate": 0.95,
+    "media_errors_max": 25,
+    "buffering_events_max": 15,
+    "media_sync_latency_p95": 300
+  }
+}

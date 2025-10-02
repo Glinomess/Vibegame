@@ -1,0 +1,224 @@
+version: '3.9'
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: erudit-postgres-memory
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: erudit
+      POSTGRES_USER: erudit
+      POSTGRES_PASSWORD: erudit
+      # Memory optimization for PostgreSQL
+      POSTGRES_INITDB_ARGS: "--data-checksums"
+      # PostgreSQL memory settings
+      POSTGRES_SHARED_BUFFERS: "256MB"
+      POSTGRES_EFFECTIVE_CACHE_SIZE: "1GB"
+      POSTGRES_WORK_MEM: "4MB"
+      POSTGRES_MAINTENANCE_WORK_MEM: "64MB"
+    # Shared memory for PostgreSQL
+    shm_size: 256m
+    volumes:
+      - postgres-data-memory:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    # Resource limits for database
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+          cpus: '2.0'
+          pids: 512
+        reservations:
+          memory: 768m
+          cpus: '1.0'
+    # Additional container limits
+    mem_limit: 1g
+    memswap_limit: 2g
+    mem_reservation: 768m
+    cpus: 2.0
+    oom_kill_disable: false
+    # OOM score adjustment (lower = less likely to be killed)
+    oom_score_adj: -500
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+        compress: "true"
+    # Health check
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U erudit -d erudit"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  redis:
+    image: redis:7-alpine
+    container_name: erudit-redis-memory
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "200mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "6379:6379"
+    # Shared memory for Redis
+    shm_size: 64m
+    # Resource limits for Redis
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+          cpus: '0.5'
+          pids: 128
+        reservations:
+          memory: 192m
+          cpus: '0.25'
+    # Additional container limits
+    mem_limit: 256m
+    memswap_limit: 512m
+    mem_reservation: 192m
+    cpus: 0.5
+    oom_kill_disable: false
+    # OOM score adjustment (lower = less likely to be killed)
+    oom_score_adj: -200
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+        compress: "true"
+    # Health check
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Client service with memory profiling
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile.client.memory
+    container_name: erudit-client-memory
+    restart: unless-stopped
+    # Resource limits for client
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1g
+        reservations:
+          memory: 512M
+    mem_limit: 1g
+    memswap_limit: 2g
+    mem_reservation: 512m
+    cpus: 1.0
+    oom_kill_disable: false
+    oom_score_adj: -800
+    # Shared memory for browsers/Chromium in containers
+    shm_size: 1g
+    # Environment variables for memory profiling
+    environment:
+      - NODE_OPTIONS=--inspect=0.0.0.0:9229 --max-old-space-size=1024 --heapsnapshot-signal=SIGUSR2 --trace-gc --trace-gc-verbose
+      - NODE_ENV=development
+      - HEAP_PROFILING_ENABLED=true
+      - MEMORY_MONITORING=true
+    # Expose debugging ports
+    ports:
+      - "9229:9229"  # Node.js inspector
+      - "3000:3000"  # Vite dev server
+    # Volume for heap dumps and logs
+    volumes:
+      - ./memory-dumps:/app/memory-dumps
+      - ./logs:/app/logs
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+        compress: "true"
+
+  # Server service with memory profiling
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile.memory
+    container_name: erudit-server-memory
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - redis
+    # Resource limits for server
+    deploy:
+      resources:
+        limits:
+          cpus: '1.5'
+          memory: 768M
+        reservations:
+          memory: 512M
+    mem_limit: 768m
+    memswap_limit: 1.5g
+    mem_reservation: 512m
+    cpus: 1.5
+    oom_kill_disable: false
+    oom_score_adj: -900
+    # Environment variables for memory profiling
+    environment:
+      - NODE_OPTIONS=--inspect=0.0.0.0:9230 --max-old-space-size=512 --heapsnapshot-signal=SIGUSR2 --trace-gc --trace-gc-verbose
+      - NODE_ENV=development
+      - HEAP_PROFILING_ENABLED=true
+      - MEMORY_MONITORING=true
+      - DATABASE_URL=postgresql://erudit:erudit@postgres:5432/erudit
+      - REDIS_URL=redis://redis:6379
+    # Expose debugging ports
+    ports:
+      - "9230:9230"  # Node.js inspector
+      - "3001:3001"  # Express server
+    # Volume for heap dumps and logs
+    volumes:
+      - ./memory-dumps:/app/memory-dumps
+      - ./logs:/app/logs
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+        compress: "true"
+
+  # Memory monitoring service
+  memory-monitor:
+    image: alpine:latest
+    container_name: erudit-memory-monitor
+    restart: unless-stopped
+    depends_on:
+      - client
+      - server
+    volumes:
+      - ./memory-dumps:/memory-dumps
+      - ./scripts:/scripts
+    command: >
+      sh -c "
+        apk add --no-cache procps &&
+        while true; do
+          echo '=== Memory Usage Report ===' >> /memory-dumps/memory-report.log;
+          echo 'Timestamp: '$(date) >> /memory-dumps/memory-report.log;
+          echo 'Client Memory:' >> /memory-dumps/memory-report.log;
+          docker stats erudit-client-memory --no-stream --format 'table {{.Container}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}' >> /memory-dumps/memory-report.log;
+          echo 'Server Memory:' >> /memory-dumps/memory-report.log;
+          docker stats erudit-server-memory --no-stream --format 'table {{.Container}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}' >> /memory-dumps/memory-report.log;
+          echo 'System Memory:' >> /memory-dumps/memory-report.log;
+          free -h >> /memory-dumps/memory-report.log;
+          echo '================================' >> /memory-dumps/memory-report.log;
+          sleep 30;
+        done
+      "
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+        compress: "true"
+
+volumes:
+  postgres-data-memory:
+

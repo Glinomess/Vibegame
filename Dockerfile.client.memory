@@ -1,0 +1,38 @@
+# Dockerfile for Client with Memory Profiling
+FROM node:18-alpine
+
+# Install system dependencies for memory profiling
+RUN apk add --no-cache \
+    procps \
+    strace \
+    lsof \
+    && rm -rf /var/cache/apk/*
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json pnpm-lock.yaml ./
+
+# Install pnpm
+RUN npm install -g pnpm
+
+# Install dependencies
+RUN pnpm install --frozen-lockfile
+
+# Copy source code
+COPY . .
+
+# Create memory dumps directory
+RUN mkdir -p /app/memory-dumps /app/logs
+
+# Expose ports
+EXPOSE 3000 9229
+
+# Health check for memory profiling
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+  CMD node -e "console.log('Client health check')" || exit 1
+
+# Start command with memory profiling
+CMD ["node", "--inspect=0.0.0.0:9229", "--max-old-space-size=1024", "--heapsnapshot-signal=SIGUSR2", "--trace-gc", "node_modules/.bin/vite", "--host", "0.0.0.0"]
+
